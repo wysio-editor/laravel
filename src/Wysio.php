@@ -2,10 +2,72 @@
 
 namespace Wysio\Laravel;
 
+use Illuminate\Contracts\Config\Repository as Config;
+use Illuminate\Contracts\Foundation\Application;
+use InvalidArgumentException;
+
 /**
  * Entry point behind the Wysio facade: sanitising, rendering and plain-text helpers.
  */
 class Wysio
 {
-    //
+    public function __construct(
+        private readonly Application $app,
+        private readonly Config $config,
+        private readonly Assets $assets,
+    ) {}
+
+    /** The editor version in use: config('wysio.version'), else the bundled build. */
+    public function version(): string
+    {
+        return $this->config->get('wysio.version') ?: $this->assets->version();
+    }
+
+    /**
+     * Editor options for createEditor() / data-wysio-options: config('wysio.defaults')
+     * with $options on top. Null values fall back to the default, a toolbar preset name
+     * becomes its item list, and a null locale becomes the app locale.
+     *
+     * @param  array<string, mixed>  $options
+     * @return array<string, mixed>
+     */
+    public function editorOptions(array $options = []): array
+    {
+        $options = array_merge(
+            $this->config->get('wysio.defaults', []),
+            array_filter($options, fn ($value) => $value !== null),
+        );
+
+        $options['locale'] ??= $this->app->getLocale();
+
+        if (array_key_exists('toolbar', $options)) {
+            $options['toolbar'] = $this->toolbar($options['toolbar']);
+        }
+
+        return array_filter($options, fn ($value) => $value !== null);
+    }
+
+    /**
+     * Resolves a toolbar: a preset name from config('wysio.toolbars'), an item list,
+     * or false (no toolbar). Null means the editor's built-in default.
+     *
+     * @param  string|list<string>|false|null  $toolbar
+     * @return list<string>|false|null
+     */
+    public function toolbar(string|array|false|null $toolbar): array|false|null
+    {
+        if (! is_string($toolbar)) {
+            return $toolbar;
+        }
+
+        $presets = $this->config->get('wysio.toolbars', []);
+
+        if (! array_key_exists($toolbar, $presets)) {
+            throw new InvalidArgumentException(
+                "Wysio: unknown toolbar preset [$toolbar]. Define it in config('wysio.toolbars')."
+            );
+        }
+
+        return $presets[$toolbar];
+    }
 }
