@@ -1,0 +1,10 @@
+{
+    "package": "wysio",
+    "version": "0.2.0-alpha.0",
+    "integrity": "sha512-m6o2gZzONDASrOVHzBdAzqNmDP8IH9BKxspJvDNf1GAMCajKvBdzs4J8M1TyDBF6LKIfTIrgLk7Hyir0tk/YQA==",
+    "files": {
+        "wysio.iife.js": "sha384-9eStprhsQyHo9QKNGf5BoasXfrAqi2IB+aTFzb+5X7+de1QUTYcOgdxt/csXl41w",
+        "wysio.full.iife.js": "sha384-zZufq3F/Z2fr4AbdQrNzXAepAkkYnO12lGuM/0Oxi+rJt9WtL9xuQTzONQJYIfHy",
+        "style.css": "sha384-v5BTj2WApGxqYS0Nhm1/eNvyidsUj2wSNPznyMzUleQcIVUd15avVouLt2umTWkh"
+    }
+}
