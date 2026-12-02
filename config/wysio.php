@@ -26,6 +26,13 @@ return [
 
     'cdn_url' => 'https://cdn.jsdelivr.net/npm/wysio@{version}/dist/{file}',
 
+    // Blade stacks the component pushes its stylesheet and scripts to (once per
+    // page). Layouts without these stacks can use @wysioAssets instead.
+    'stacks' => [
+        'styles' => 'styles',
+        'scripts' => 'scripts',
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Editor defaults
