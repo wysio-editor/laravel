@@ -71,6 +71,45 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Colour palettes
+    |--------------------------------------------------------------------------
+    |
+    | The only colours the editor offers for text and highlights, as
+    | name => hex value (or name => ['value' => ..., 'label' => ...]).
+    | Names (a-z, digits, -) become classes: wysio-color-{name} and
+    | wysio-highlight-{name}. The same list drives the editor, the sanitiser
+    | and Wysio::paletteCss() for pages that display the content.
+    |
+    | The defaults are the editor's own palettes. Labels default to the
+    | editor's translation for known names, else the name.
+    |
+    */
+
+    'palettes' => [
+        'text' => [
+            'gray' => '#868e96',
+            'red' => '#e03131',
+            'orange' => '#e8590c',
+            'green' => '#2f9e44',
+            'teal' => '#0c8599',
+            'blue' => '#1971c2',
+            'violet' => '#6741d9',
+            'pink' => '#c2255c',
+        ],
+        'highlight' => [
+            'yellow' => '#ffec99',
+            'green' => '#b2f2bb',
+            'blue' => '#a5d8ff',
+            'pink' => '#fcc2d7',
+            'orange' => '#ffd8a8',
+            'violet' => '#d0bfff',
+            'red' => '#ffc9c9',
+            'gray' => '#e9ecef',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Sanitiser
     |--------------------------------------------------------------------------
     |
@@ -82,8 +121,8 @@ return [
     'sanitizer' => [
 
         // Allowed elements and their allowed attributes. `class` is further limited
-        // to the editor's own classes: wysio-align-* (p, h1-h4), wysio-color-* (span),
-        // wysio-highlight-* (mark) and wysio-image-* (img).
+        // to the editor's own classes: wysio-align-* (p, h1-h4), wysio-image-* (img),
+        // and wysio-color-* (span) / wysio-highlight-* (mark) for the `palettes` above.
         'elements' => [
             'p' => ['class'],
             'h1' => ['class'],
@@ -112,11 +151,6 @@ return [
             'th' => ['colspan', 'rowspan'],
             'td' => ['colspan', 'rowspan'],
         ],
-
-        // Palette names allowed in wysio-color-{name} / wysio-highlight-{name}.
-        // Keep in sync with custom palettes passed to the editor's colour plugins.
-        'text_colors' => ['gray', 'red', 'orange', 'green', 'teal', 'blue', 'violet', 'pink'],
-        'highlight_colors' => ['yellow', 'green', 'blue', 'pink', 'orange', 'violet', 'red', 'gray'],
 
         // URL schemes allowed in links. Relative links are allowed too.
         'link_schemes' => ['http', 'https', 'mailto', 'tel'],

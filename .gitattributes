@@ -1,7 +1,9 @@
 * text=auto eol=lf
 
 # Editor build copied from npm by bin/sync-assets.sh
-/resources/dist/** linguist-generated -diff
+/resources/dist/*.js linguist-generated -diff
+/resources/dist/*.css linguist-generated -diff
+/resources/dist/manifest.json linguist-generated
 
 # Not shipped in Composer dist archives
 /.github export-ignore

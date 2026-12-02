@@ -47,7 +47,7 @@ $post->body = Wysio::sanitize($request->input('body'));
 The allow-list in `config/wysio.php` (`sanitizer`) mirrors the editor's schema:
 
 - Elements outside the allow-list are removed with their content. Harmless wrappers such as `div`, `font`, `b` or `section` (common in content from other editors) are removed but keep their content.
-- `class` only keeps the editor's own classes (alignment, palette colours, image alignment).
+- `class` only keeps the editor's own classes (alignment, image alignment, and the colours of the configured [palettes](#colour-palettes)).
 - URLs are limited to the configured link schemes, and image sources to `http`, `https` and relative URLs. Base64 images need `allow_data_images`, and an image without a valid `src` is removed.
 - Event handlers, `style`, `id` and other attributes are removed.
 
@@ -62,6 +62,32 @@ Wysio::sanitizer()
 ```
 
 Elements that can run scripts or embed documents (`script`, `style`, `iframe`, `svg`, …) can't be allowed.
+
+## Colour palettes
+
+The text colour and highlight pickers only offer the colours in `config/wysio.php`:
+
+```php
+'palettes' => [
+    'text' => [
+        'brand' => '#0a7',
+        'ink' => ['value' => '#343a40', 'label' => 'Ink'],
+    ],
+    'highlight' => [ /* … */ ],
+],
+```
+
+This one definition drives the editor (the Blade component passes custom palettes as the editor's `textColors` / `highlightColors` options), the sanitiser (only these `wysio-color-*` / `wysio-highlight-*` classes survive) and the CSS. The defaults are the editor's own 8 + 8 colours.
+
+The editor's stylesheet only contains the default palettes. Pages that show the content with custom palettes need the CSS for their classes:
+
+```php
+Wysio::paletteCss(); // .wysio-color-brand { color: #00aa77; } …
+```
+
+Add the output to your stylesheet, or inline it in your layout.
+
+For Vue / Inertia apps that use `@wysio/vue`, pass the same palettes to the editor yourself, for example by sharing `Wysio::palette('text')->toEditorOption()` as an Inertia prop.
 
 ## Validation
 

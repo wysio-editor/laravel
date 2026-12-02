@@ -169,7 +169,7 @@ describe('configuration', function () {
     });
 
     it('follows custom palettes', function () {
-        config(['wysio.sanitizer.text_colors' => ['brand']]);
+        config(['wysio.palettes.text' => ['brand' => '#0a7']]);
 
         expect(Wysio::sanitize('<span class="wysio-color-brand">a</span><span class="wysio-color-red">b</span>'))
             ->toBe('<span class="wysio-color-brand">a</span><span>b</span>');

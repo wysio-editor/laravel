@@ -75,7 +75,8 @@ class HtmlSanitizer
     private ?SymfonySanitizer $sanitizer = null;
 
     /**
-     * @param  array<string, mixed>  $config  The shape of config('wysio.sanitizer').
+     * @param  array<string, mixed>  $config  The shape of config('wysio.sanitizer'), plus
+     *                                        `text_colors` / `highlight_colors`: palette names.
      */
     public function __construct(array $config = [])
     {
