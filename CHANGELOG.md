@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to `wysio/laravel` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/) with alpha pre-releases (`0.1.0-alpha.1`).
+
+## [Unreleased]
+
+First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0`.
+
+### Added
+
+- `<x-wysio-editor>` Blade component.
+  - Renders a textarea that the editor replaces, and submits HTML, ProseMirror JSON or Markdown.
+  - Supports `old()` input and validation errors (`wysio-field-invalid`, `aria-invalid`), including array names.
+  - Accepts toolbar presets, locale, label and other editor options.
+- Editor assets.
+  - Pushed once per page to configurable stacks, only on pages with an editor.
+  - The larger bundle with Markdown loads only when needed.
+  - Local assets (`vendor:publish --tag=wysio-assets`, also tagged `laravel-assets`) or jsDelivr with Subresource Integrity.
+  - The inline init script carries Laravel's CSP nonce.
+  - `@wysioAssets` for layouts without stacks.
+- Bundled editor build `wysio@0.2.0-alpha.1` in `resources/dist`, with `bin/sync-assets.sh` to update it from npm.
+- `Wysio::sanitize()` and a fluent, immutable `Wysio::sanitizer()`, built on `symfony/html-sanitizer`.
+  - The allow-list mirrors the editor's schema.
+  - Unknown elements are removed with their content. Wrappers from other editors keep their content.
+  - Scripting elements can't be allowed.
+  - Restricted to editor classes, URL schemes, image hosts and base64 images.
+  - Images without a valid `src` are removed.
+- `WysioContent` validation rule and the `wysio` string rule (`wysio:html,5000,required`).
+  - Format check, content-after-sanitising for `required`, and plain-text `maxLength`.
+  - Rejects input over the sanitiser's limit instead of truncating it.
+  - English and Dutch messages (`--tag=wysio-lang`).
+- `WysioHtml` Eloquent cast: sanitises on set.
+- `Wysio::renderJson()`: ProseMirror JSON to sanitised HTML, identical to the editor's `getHTML()`.
+- `Wysio::renderMarkdown()`: CommonMark + GFM to sanitised HTML.
+- `Wysio::toText()`: plain text from editor HTML.
+- Colour palettes in `config('wysio.palettes')`: one definition for the editor, the sanitiser and `Wysio::paletteCss()`.
+- Configuration (`--tag=wysio-config`): assets, version, CDN URL, stacks, editor defaults, toolbar presets, palettes, sanitiser.
+- Support for PHP 8.2–8.5 and Laravel 12 and 13. Requires `symfony/html-sanitizer` 7.4.23+ or 8.1.11+.
+
+## 0.0.1
+
+- Placeholder release to claim the package name.
+
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.0.1...HEAD
