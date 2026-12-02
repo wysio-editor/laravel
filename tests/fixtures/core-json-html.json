@@ -1,0 +1,884 @@
+{
+  "generatedWith": "wysio@0.2.0-alpha.1 getJSON()/getHTML()",
+  "fixtures": {
+    "paragraphs": {
+      "input": "<p>One</p><p>Two &amp; \"three\" &lt;four&gt; café</p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "One"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Two & \"three\" <four> café"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p>One</p><p>Two &amp; \"three\" &lt;four&gt; café</p>"
+    },
+    "headings": {
+      "input": "<h1>H1</h1><h2>H2</h2><h3>H3</h3><h4>H4</h4>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 1,
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "H1"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2,
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "H2"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 3,
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "H3"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 4,
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "H4"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<h1>H1</h1><h2>H2</h2><h3>H3</h3><h4>H4</h4>"
+    },
+    "alignment": {
+      "input": "<p class=\"wysio-align-center\">c</p><h2 class=\"wysio-align-right\">r</h2><p class=\"wysio-align-justify\">j</p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": "center"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "c"
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2,
+              "align": "right"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "r"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": "justify"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "j"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p class=\"wysio-align-center\">c</p><h2 class=\"wysio-align-right\">r</h2><p class=\"wysio-align-justify\">j</p>"
+    },
+    "marks": {
+      "input": "<p><strong>b</strong> <em>i</em> <u>u</u> <s>s</s> <code>c</code></p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  }
+                ],
+                "text": "b"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "i"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "underline"
+                  }
+                ],
+                "text": "u"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "strike"
+                  }
+                ],
+                "text": "s"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "code"
+                  }
+                ],
+                "text": "c"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><strong>b</strong> <em>i</em> <u>u</u> <s>s</s> <code>c</code></p>"
+    },
+    "nested_marks": {
+      "input": "<p><a href=\"https://example.com\"><strong><em>bi</em></strong></a> <strong><span class=\"wysio-color-blue\"><mark class=\"wysio-highlight-green\">x</mark></span></strong></p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://example.com",
+                      "target": null
+                    }
+                  },
+                  {
+                    "type": "bold"
+                  },
+                  {
+                    "type": "italic"
+                  }
+                ],
+                "text": "bi"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "bold"
+                  },
+                  {
+                    "type": "text_color",
+                    "attrs": {
+                      "color": "blue"
+                    }
+                  },
+                  {
+                    "type": "highlight",
+                    "attrs": {
+                      "color": "green"
+                    }
+                  }
+                ],
+                "text": "x"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://example.com\"><strong><em>bi</em></strong></a> <strong><span class=\"wysio-color-blue\"><mark class=\"wysio-highlight-green\">x</mark></span></strong></p>"
+    },
+    "colours": {
+      "input": "<p><span class=\"wysio-color-red\">r</span> <mark class=\"wysio-highlight-yellow\">y</mark> <mark>default</mark></p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "text_color",
+                    "attrs": {
+                      "color": "red"
+                    }
+                  }
+                ],
+                "text": "r"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "highlight",
+                    "attrs": {
+                      "color": "yellow"
+                    }
+                  }
+                ],
+                "text": "y"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "highlight",
+                    "attrs": {
+                      "color": "yellow"
+                    }
+                  }
+                ],
+                "text": "default"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><span class=\"wysio-color-red\">r</span> <mark class=\"wysio-highlight-yellow\">y</mark> <mark class=\"wysio-highlight-yellow\">default</mark></p>"
+    },
+    "links": {
+      "input": "<p><a href=\"https://example.com/a?b=1&amp;c=2#d\">x</a> <a href=\"/rel\" target=\"_blank\">y</a> <a href=\"mailto:a@b.test\">m</a></p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "https://example.com/a?b=1&c=2#d",
+                      "target": null
+                    }
+                  }
+                ],
+                "text": "x"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "/rel",
+                      "target": "_blank"
+                    }
+                  }
+                ],
+                "text": "y"
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "mailto:a@b.test",
+                      "target": null
+                    }
+                  }
+                ],
+                "text": "m"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://example.com/a?b=1&amp;c=2#d\">x</a> <a href=\"/rel\" target=\"_blank\" rel=\"noopener noreferrer\">y</a> <a href=\"mailto:a@b.test\">m</a></p>"
+    },
+    "lists": {
+      "input": "<ul><li><p>a</p></li><li><p>b</p><ol start=\"3\"><li><p>c</p></li></ol></li></ul><ol><li><p>d</p></li></ol>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "bullet_list",
+            "content": [
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "align": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "align": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "b"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "ordered_list",
+                    "attrs": {
+                      "start": 3
+                    },
+                    "content": [
+                      {
+                        "type": "list_item",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "align": null
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "c"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "ordered_list",
+            "attrs": {
+              "start": 1
+            },
+            "content": [
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "align": null
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "d"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<ul><li><p>a</p></li><li><p>b</p><ol start=\"3\"><li><p>c</p></li></ol></li></ul><ol><li><p>d</p></li></ol>"
+    },
+    "blocks": {
+      "input": "<blockquote><p>q</p><p>r</p></blockquote><hr><p>a<br>b</p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "blockquote",
+            "content": [
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "align": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "q"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "align": null
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "r"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "horizontal_rule"
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "a"
+              },
+              {
+                "type": "hard_break"
+              },
+              {
+                "type": "text",
+                "text": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<blockquote><p>q</p><p>r</p></blockquote><hr><p>a<br>b</p>"
+    },
+    "images": {
+      "input": "<p><img src=\"https://example.com/a.png\" alt=\"A &quot;b&quot;\" title=\"T\" width=\"320\" height=\"200\" class=\"wysio-image-center\"> <img src=\"/b.jpg\" alt=\"\"> <img src=\"/c.png\" class=\"wysio-image-left\"><img src=\"/d.png\" class=\"wysio-image-right\"></p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "https://example.com/a.png",
+                  "alt": "A \"b\"",
+                  "title": "T",
+                  "width": 320,
+                  "height": 200,
+                  "align": "center"
+                }
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "/b.jpg",
+                  "alt": "",
+                  "title": null,
+                  "width": null,
+                  "height": null,
+                  "align": null
+                }
+              },
+              {
+                "type": "text",
+                "text": " "
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "/c.png",
+                  "alt": null,
+                  "title": null,
+                  "width": null,
+                  "height": null,
+                  "align": "left"
+                }
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "/d.png",
+                  "alt": null,
+                  "title": null,
+                  "width": null,
+                  "height": null,
+                  "align": "right"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><img src=\"https://example.com/a.png\" alt=\"A &quot;b&quot;\" title=\"T\" width=\"320\" height=\"200\" class=\"wysio-image-center\"> <img src=\"/b.jpg\" alt=\"\"> <img src=\"/c.png\" class=\"wysio-image-left\"><img src=\"/d.png\" class=\"wysio-image-right\"></p>"
+    },
+    "tables": {
+      "input": "<table><tbody><tr><th><p>h1</p></th><th colspan=\"2\"><p>h2</p></th></tr><tr><td rowspan=\"2\"><p>a</p></td><td><p>b</p></td><td><p>c</p></td></tr><tr><td><p>d</p></td><td><p><strong>e</strong></p></td></tr></tbody></table>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "table",
+            "content": [
+              {
+                "type": "table_row",
+                "content": [
+                  {
+                    "type": "table_header",
+                    "attrs": {
+                      "colspan": 1,
+                      "rowspan": 1,
+                      "colwidth": null
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "align": null
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "h1"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "table_header",
+                    "attrs": {
+                      "colspan": 2,
+                      "rowspan": 1,
+                      "colwidth": null
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "align": null
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "h2"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "table_row",
+                "content": [
+                  {
+                    "type": "table_cell",
+                    "attrs": {
+                      "colspan": 1,
+                      "rowspan": 2,
+                      "colwidth": null
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "align": null
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "table_cell",
+                    "attrs": {
+                      "colspan": 1,
+                      "rowspan": 1,
+                      "colwidth": null
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "align": null
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "table_cell",
+                    "attrs": {
+                      "colspan": 1,
+                      "rowspan": 1,
+                      "colwidth": null
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "align": null
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "c"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "table_row",
+                "content": [
+                  {
+                    "type": "table_cell",
+                    "attrs": {
+                      "colspan": 1,
+                      "rowspan": 1,
+                      "colwidth": null
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "align": null
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "d"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "table_cell",
+                    "attrs": {
+                      "colspan": 1,
+                      "rowspan": 1,
+                      "colwidth": null
+                    },
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "align": null
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "e"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<table><tbody><tr><th><p>h1</p></th><th colspan=\"2\"><p>h2</p></th></tr><tr><td rowspan=\"2\"><p>a</p></td><td><p>b</p></td><td><p>c</p></td></tr><tr><td><p>d</p></td><td><p><strong>e</strong></p></td></tr></tbody></table>"
+    },
+    "empty_paragraph": {
+      "input": "<p></p><p>x</p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            }
+          },
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "x"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p></p><p>x</p>"
+    },
+    "code_with_marks": {
+      "input": "<p><a href=\"/x\"><code>link code</code></a></p>",
+      "json": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "attrs": {
+              "align": null
+            },
+            "content": [
+              {
+                "type": "text",
+                "marks": [
+                  {
+                    "type": "link",
+                    "attrs": {
+                      "href": "/x",
+                      "target": null
+                    }
+                  },
+                  {
+                    "type": "code"
+                  }
+                ],
+                "text": "link code"
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<p><a href=\"/x\"><code>link code</code></a></p>"
+    }
+  }
+}

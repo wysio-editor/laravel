@@ -5,6 +5,8 @@ namespace Wysio\Laravel;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Foundation\Application;
 use InvalidArgumentException;
+use Wysio\Laravel\Rendering\JsonDocument;
+use Wysio\Laravel\Rendering\JsonRenderer;
 use Wysio\Laravel\Rendering\MarkdownRenderer;
 use Wysio\Laravel\Rendering\PlainText;
 use Wysio\Laravel\Sanitizer\HtmlSanitizer;
@@ -35,6 +37,20 @@ class Wysio
     public function sanitizer(): HtmlSanitizer
     {
         return new HtmlSanitizer($this->config->get('wysio.sanitizer', []));
+    }
+
+    /**
+     * ProseMirror JSON from the editor (array or JSON string) to sanitised HTML, the
+     * same as the editor's getHTML(). Unknown nodes are dropped.
+     *
+     * @throws InvalidArgumentException when the value is not a ProseMirror document
+     */
+    public function renderJson(array|string $json): string
+    {
+        $document = JsonDocument::parse($json)
+            ?? throw new InvalidArgumentException('Wysio: the value is not a ProseMirror JSON document.');
+
+        return $this->sanitize((new JsonRenderer)->render($document));
     }
 
     /** Markdown (CommonMark + GFM tables) to sanitised HTML. */

@@ -102,12 +102,15 @@ The cast sanitises HTML when you set the attribute (`$post->body = …`, `fill()
 {!! $post->body !!}
 ```
 
-## Plain text and Markdown
+## Rendering
 
 ```php
-Wysio::toText($html);             // one line per block, for excerpts and search indexes
+Wysio::renderJson($json);         // ProseMirror JSON (array or string) to sanitised HTML
 Wysio::renderMarkdown($markdown); // CommonMark + GFM tables, sanitised
+Wysio::toText($html);             // one line per block, for excerpts and search indexes
 ```
+
+`renderJson()` produces the same HTML as the editor's `getHTML()`, so you can store the editor's JSON (`format="json"`) and render it on the server. Unknown nodes are dropped; an invalid document throws an `InvalidArgumentException` (validate it with `WysioContent` first).
 
 ## Development
 
@@ -129,4 +132,4 @@ bin/sync-assets.sh 0.2.0-alpha.1   # or a dist-tag: bin/sync-assets.sh alpha
 bin/dev test
 ```
 
-and commit the result. The script needs Node and npm on the host (npm verifies the download). It writes `resources/dist/manifest.json` with the exact version and a sha384 hash per file. The package reads the bundled version from that manifest, and the hashes double as Subresource Integrity values for the jsDelivr copies, which are byte-identical. A test checks that the files still match the manifest.
+and commit the result. When the editor's schema changes, also regenerate `tests/fixtures/core-json-html.json` (the editor's `getJSON()` / `getHTML()` for an HTML corpus); the JSON renderer is tested against it. The script needs Node and npm on the host (npm verifies the download). It writes `resources/dist/manifest.json` with the exact version and a sha384 hash per file. The package reads the bundled version from that manifest, and the hashes double as Subresource Integrity values for the jsDelivr copies, which are byte-identical. A test checks that the files still match the manifest.
