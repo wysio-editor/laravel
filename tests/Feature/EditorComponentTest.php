@@ -33,7 +33,7 @@ describe('markup', function () {
         $html = page('<x-wysio-editor name="body" class="mt-4" />');
 
         expect($html)
-            ->toContain('<div class="wysio-field mt-4">')
+            ->toContain('<div class="wysio-blade mt-4">')
             ->toContain('<textarea name="body" data-wysio data-wysio-options="')
             ->and(options($html))->toEqual(['format' => 'html', 'locale' => 'en']);
     });
@@ -89,6 +89,14 @@ describe('markup', function () {
         expect(options(page('<x-wysio-editor name="body" format="markdown" />'))['plugins'])->toBe(['markdown']);
     });
 
+    it('uses wrapper classes the editor stylesheet does not style', function () {
+        $css = file_get_contents(app(Assets::class)->distPath('style.css'));
+
+        foreach (['wysio-blade', 'wysio-blade-invalid'] as $class) {
+            expect($css)->not->toMatch('/\\.'.preg_quote($class, '/').'(?![\\w-])/');
+        }
+    });
+
     it('rejects unknown formats', function () {
         page('<x-wysio-editor name="body" format="docx" />');
     })->throws(Exception::class, 'unknown format [docx]');
@@ -112,7 +120,7 @@ describe('forms', function () {
         $html = page('<x-wysio-editor name="items[0][body]" />');
 
         expect($html)
-            ->toContain('<div class="wysio-field wysio-field-invalid">')
+            ->toContain('<div class="wysio-blade wysio-blade-invalid">')
             ->toContain('<textarea name="items[0][body]"')
             ->toContain('aria-invalid="true"')
             ->toContain('>&lt;p&gt;Old&lt;/p&gt;</textarea>');
@@ -121,7 +129,7 @@ describe('forms', function () {
     it('has no error state without errors', function () {
         view()->share('errors', new ViewErrorBag);
 
-        expect(page('<x-wysio-editor name="body" />'))->not->toContain('wysio-field-invalid')->not->toContain('aria-invalid');
+        expect(page('<x-wysio-editor name="body" />'))->not->toContain('wysio-blade-invalid')->not->toContain('aria-invalid');
     });
 });
 

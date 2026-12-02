@@ -10,7 +10,7 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - `<x-wysio-editor>` Blade component.
   - Renders a textarea that the editor replaces, and submits HTML, ProseMirror JSON or Markdown.
-  - Supports `old()` input and validation errors (`wysio-field-invalid`, `aria-invalid`), including array names.
+  - Supports `old()` input and validation errors (`wysio-blade-invalid`, `aria-invalid`), including array names.
   - Accepts toolbar presets, locale, label and other editor options.
 - Editor assets.
   - Pushed once per page to configurable stacks, only on pages with an editor.
