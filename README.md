@@ -85,6 +85,23 @@ Validation doesn't change the value: sanitise it before storing it.
 
 Messages use Laravel's `validation.required` and `validation.max.string` where they fit. The package's own messages are in English and Dutch; publish them with `php artisan vendor:publish --tag=wysio-lang`.
 
+## Eloquent cast
+
+```php
+use Wysio\Laravel\Casts\WysioHtml;
+
+protected function casts(): array
+{
+    return ['body' => WysioHtml::class];
+}
+```
+
+The cast sanitises HTML when you set the attribute (`$post->body = …`, `fill()`, `create()`), so only sanitised HTML reaches the database. Reading returns the stored value unchanged. Content stored before you added the cast (for example from TinyMCE) isn't sanitised until it's saved again: re-save those records once, or render them through `Wysio::sanitize()`.
+
+```blade
+{!! $post->body !!}
+```
+
 ## Plain text and Markdown
 
 ```php
