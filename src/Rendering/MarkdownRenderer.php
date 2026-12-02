@@ -21,6 +21,10 @@ final class MarkdownRenderer
             'max_nesting_level' => 64,
         ]);
 
-        return $this->converter->convert($markdown)->getContent();
+        $html = $this->converter->convert($markdown)->getContent();
+
+        // GFM strikethrough renders as <del>; the editor's strike mark is <s>. Raw HTML
+        // in the Markdown is escaped, so every <del> here comes from the converter.
+        return str_replace(['<del>', '</del>'], ['<s>', '</s>'], $html);
     }
 }

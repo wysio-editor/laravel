@@ -24,3 +24,10 @@ it('renders Markdown to sanitised HTML', function () {
     expect(Wysio::renderMarkdown("# Hi\n\n**b** [x](javascript:alert(1)) <b>raw</b>"))
         ->toBe("<h1>Hi</h1>\n<p><strong>b</strong> <a>x</a> &lt;b&gt;raw&lt;/b&gt;</p>\n");
 });
+
+it('renders GFM tables and strikethrough', function () {
+    $html = Wysio::renderMarkdown("| a | b |\n| --- | --- |\n| 1 | ~~2~~ |");
+
+    expect(str_replace("\n", '', $html))
+        ->toBe('<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td><s>2</s></td></tr></tbody></table>');
+});
