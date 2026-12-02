@@ -2,7 +2,37 @@
 
 Laravel integration for Wysio Editor: Blade component, Livewire and Filament support, and a server-side HTML sanitiser.
 
-Coming soon. Follow the project at https://www.wysio-editor.com
+Work in progress towards `v0.1.0-alpha.1`. Follow the project at https://www.wysio-editor.com
+
+Requires PHP 8.2+ and Laravel 12 or 13.
+
+## Installation
+
+```sh
+composer require wysio/laravel
+```
+
+### Configuration
+
+```sh
+php artisan vendor:publish --tag=wysio-config
+```
+
+Publishes `config/wysio.php`: where the editor assets come from, default editor options, toolbar presets and the sanitiser's allow-list. See the comments in that file.
+
+### Editor assets (Blade only)
+
+The Blade component needs the editor's script and stylesheet. Either publish them to `public/vendor/wysio`:
+
+```sh
+php artisan vendor:publish --tag=wysio-assets
+```
+
+or load them from jsDelivr with `WYSIO_ASSETS=cdn` in `.env`.
+
+The published files are also tagged `laravel-assets`. The default Laravel `composer.json` runs `vendor:publish --tag=laravel-assets --force` after `composer update`, so the published editor stays in step with the package. If your app doesn't have that hook, add it or republish `wysio-assets` after updating.
+
+Vue / Inertia apps don't need either: they load the editor from npm (`wysio`, `@wysio/vue`) and use only the PHP helpers from this package.
 
 ## Development
 
@@ -15,6 +45,13 @@ bin/dev lint              # Pint (check); bin/dev format to fix
 PHP=8.4 bin/dev test      # another PHP version
 ```
 
-The editor's browser build in `resources/dist/` comes from npm. After an editor release, update it with `bin/sync-assets.sh <version>` (needs Node/npm) and commit the result.
+### Updating the bundled editor
 
-Supports PHP 8.2+ and Laravel 12 and 13.
+`resources/dist/` holds the editor's browser build, copied from the `wysio` npm package. After an editor release:
+
+```sh
+bin/sync-assets.sh 0.2.0-alpha.1   # or a dist-tag: bin/sync-assets.sh alpha
+bin/dev test
+```
+
+and commit the result. The script needs Node and npm on the host (npm verifies the download). It writes `resources/dist/manifest.json` with the exact version and a sha384 hash per file. The package reads the bundled version from that manifest, and the hashes double as Subresource Integrity values for the jsDelivr copies, which are byte-identical. A test checks that the files still match the manifest.
