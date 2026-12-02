@@ -63,6 +63,35 @@ Wysio::sanitizer()
 
 Elements that can run scripts or embed documents (`script`, `style`, `iframe`, `svg`, …) can't be allowed.
 
+## Validation
+
+```php
+use Wysio\Laravel\Rules\WysioContent;
+
+$request->validate([
+    'body' => [new WysioContent(format: 'html', maxLength: 5000, required: true)],
+    // or as a string rule; parameters in any order
+    'intro' => 'wysio:html,500',
+    'data' => 'wysio:json,required',
+]);
+```
+
+- `format`: `html` (default), `json` (ProseMirror JSON, as an array or a string) or `markdown`.
+- `required`: there must be text or an image after sanitising. `<p></p>`, whitespace or `<p><script>…</script></p>` don't count as content. Use this instead of Laravel's `required`, which accepts `<p></p>`.
+- `maxLength`: counted on the plain text, in characters, not counting line breaks.
+- Input larger than `sanitizer.max_input_length` (default 1 MB) fails validation instead of being cut off by the sanitiser.
+
+Validation doesn't change the value: sanitise it before storing it.
+
+Messages use Laravel's `validation.required` and `validation.max.string` where they fit. The package's own messages are in English and Dutch; publish them with `php artisan vendor:publish --tag=wysio-lang`.
+
+## Plain text and Markdown
+
+```php
+Wysio::toText($html);             // one line per block, for excerpts and search indexes
+Wysio::renderMarkdown($markdown); // CommonMark + GFM tables, sanitised
+```
+
 ## Development
 
 PHP and Composer run in Docker via `bin/dev`:

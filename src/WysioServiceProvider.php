@@ -2,7 +2,11 @@
 
 namespace Wysio\Laravel;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Factory as ValidationFactory;
+use Illuminate\Validation\Validator;
+use Wysio\Laravel\Rules\WysioContent;
 
 class WysioServiceProvider extends ServiceProvider
 {
@@ -18,10 +22,18 @@ class WysioServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $this->loadTranslationsFrom(__DIR__.'/../lang', 'wysio');
+
+        $this->callAfterResolving('validator', fn (ValidationFactory $factory) => $this->registerRule($factory));
+
         if ($this->app->runningInConsole()) {
             $this->publishes([
                 __DIR__.'/../config/wysio.php' => config_path('wysio.php'),
             ], 'wysio-config');
+
+            $this->publishes([
+                __DIR__.'/../lang' => $this->app->langPath('vendor/wysio'),
+            ], 'wysio-lang');
 
             // Also under `laravel-assets`: the default Laravel app republishes that tag
             // on `composer update`, so published files follow package updates.
@@ -29,5 +41,29 @@ class WysioServiceProvider extends ServiceProvider
                 Assets::bundled()->distPath() => public_path('vendor/wysio'),
             ], ['wysio-assets', 'laravel-assets']);
         }
+    }
+
+    /**
+     * The `wysio` string rule (`wysio:html,5000,required`), backed by WysioContent.
+     * Implicit, so `required` also catches missing values. The replacer turns the
+     * generic message into WysioContent's specific one, unless the app has its own
+     * message for the rule.
+     */
+    private function registerRule(ValidationFactory $factory): void
+    {
+        $factory->extendImplicit('wysio', fn (string $attribute, mixed $value, array $parameters) => WysioContent::fromParameters($parameters)->failure($value) === null);
+
+        $factory->replacer('wysio', function (string $message, string $attribute, string $rule, array $parameters, Validator $validator) {
+            if ($message !== 'validation.wysio') {
+                return $message;
+            }
+
+            $failure = WysioContent::fromParameters($parameters)->failure(Arr::get($validator->getData(), $attribute));
+
+            return $failure === null ? $message : trans($failure[0], [
+                ...$failure[1],
+                'attribute' => $validator->getDisplayableAttribute($attribute),
+            ]);
+        });
     }
 }

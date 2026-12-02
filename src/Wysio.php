@@ -5,6 +5,8 @@ namespace Wysio\Laravel;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Foundation\Application;
 use InvalidArgumentException;
+use Wysio\Laravel\Rendering\MarkdownRenderer;
+use Wysio\Laravel\Rendering\PlainText;
 use Wysio\Laravel\Sanitizer\HtmlSanitizer;
 
 /**
@@ -12,6 +14,8 @@ use Wysio\Laravel\Sanitizer\HtmlSanitizer;
  */
 class Wysio
 {
+    private ?MarkdownRenderer $markdown = null;
+
     public function __construct(
         private readonly Application $app,
         private readonly Config $config,
@@ -31,6 +35,23 @@ class Wysio
     public function sanitizer(): HtmlSanitizer
     {
         return new HtmlSanitizer($this->config->get('wysio.sanitizer', []));
+    }
+
+    /** Markdown (CommonMark + GFM tables) to sanitised HTML. */
+    public function renderMarkdown(string $markdown): string
+    {
+        $this->markdown ??= new MarkdownRenderer;
+
+        return $this->sanitize($this->markdown->toHtml($markdown));
+    }
+
+    /**
+     * Plain text of editor HTML, one line per block: for excerpts, search indexes and
+     * length checks. The HTML is sanitised first, so script contents never leak in.
+     */
+    public function toText(string $html): string
+    {
+        return PlainText::fromHtml($this->sanitize($html));
     }
 
     /** The editor version in use: config('wysio.version'), else the bundled build. */
