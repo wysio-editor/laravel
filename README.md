@@ -34,6 +34,35 @@ The published files are also tagged `laravel-assets`. The default Laravel `compo
 
 Vue / Inertia apps don't need either: they load the editor from npm (`wysio`, `@wysio/vue`) and use only the PHP helpers from this package.
 
+## Sanitising
+
+Never trust what the browser sends: run all editor content through the sanitiser before storing or rendering it.
+
+```php
+use Wysio\Laravel\Facades\Wysio;
+
+$post->body = Wysio::sanitize($request->input('body'));
+```
+
+The allow-list in `config/wysio.php` (`sanitizer`) mirrors the editor's schema:
+
+- Elements outside the allow-list are removed with their content. Harmless wrappers such as `div`, `font`, `b` or `section` (common in content from other editors) are removed but keep their content.
+- `class` only keeps the editor's own classes (alignment, palette colours, image alignment).
+- URLs are limited to the configured link schemes, and image sources to `http`, `https` and relative URLs. Base64 images need `allow_data_images`, and an image without a valid `src` is removed.
+- Event handlers, `style`, `id` and other attributes are removed.
+
+For one-off changes, use the fluent API. Each call returns a copy, so the configured sanitiser stays unchanged:
+
+```php
+Wysio::sanitizer()
+    ->allowElement('sup')
+    ->allowClasses('p', ['lead'])
+    ->allowImageHosts(['cdn.example.com'])
+    ->sanitize($html);
+```
+
+Elements that can run scripts or embed documents (`script`, `style`, `iframe`, `svg`, …) can't be allowed.
+
 ## Development
 
 PHP and Composer run in Docker via `bin/dev`:
