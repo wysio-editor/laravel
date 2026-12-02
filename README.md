@@ -34,6 +34,45 @@ The published files are also tagged `laravel-assets`. The default Laravel `compo
 
 Vue / Inertia apps don't need either: they load the editor from npm (`wysio`, `@wysio/vue`) and use only the PHP helpers from this package.
 
+## Blade component
+
+```blade
+<form method="POST" action="{{ route('posts.update', $post) }}">
+    @csrf
+    <x-wysio-editor
+        name="body"
+        :value="$post->body"
+        format="html"
+        toolbar="default"
+        placeholder="Start writing…"
+        label="Body"
+    />
+    <button>Save</button>
+</form>
+```
+
+- Renders a `<textarea>` that the editor replaces. The form submits the content in `format` (`html`, `json` or `markdown`), and without JavaScript the textarea still works.
+- The value comes from `old()` first, so it survives a failed validation. When the field has errors, the wrapper gets the `wysio-field-invalid` class and the textarea gets `aria-invalid`. Array names such as `items[0][body]` work.
+- `toolbar` takes a preset from `config('wysio.toolbars')` or an array of item names. Other editor options (anything JSON can hold) go in `:options="['sticky' => true]"`. Custom palettes from the config are passed on automatically.
+- Other attributes (`class`, `id`, …) go on the wrapper `div`.
+
+The component pushes the editor's stylesheet and script to the `styles` and `scripts` stacks, once per page and only on pages with an editor. The stack names are configurable in `config('wysio.stacks')`:
+
+```blade
+<head>
+    …
+    @stack('styles')
+</head>
+<body>
+    …
+    @stack('scripts')
+</body>
+```
+
+Layouts without stacks can use `@wysioAssets` instead. Place it after the editors (for example at the end of the body), so it knows whether a Markdown editor needs the larger bundle, or use `@wysioAssets('full')`.
+
+The script tag is `defer`; a small inline script creates the editors once it has loaded, and carries Laravel's CSP nonce (`Vite::useCspNonce()`) when you use one. With `WYSIO_ASSETS=cdn`, the tags point to jsDelivr with Subresource Integrity.
+
 ## Sanitising
 
 Never trust what the browser sends: run all editor content through the sanitiser before storing or rendering it.

@@ -3,10 +3,13 @@
 namespace Wysio\Laravel;
 
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Factory as ValidationFactory;
 use Illuminate\Validation\Validator;
 use Wysio\Laravel\Rules\WysioContent;
+use Wysio\Laravel\View\Components\Editor;
+use Wysio\Laravel\View\PageAssets;
 
 class WysioServiceProvider extends ServiceProvider
 {
@@ -18,11 +21,18 @@ class WysioServiceProvider extends ServiceProvider
         $this->app->alias(Wysio::class, 'wysio');
 
         $this->app->singleton(Assets::class, fn () => Assets::bundled());
+
+        // Per request (also under Octane): which assets this page already has.
+        $this->app->scoped(PageAssets::class);
     }
 
     public function boot(): void
     {
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'wysio');
+        $this->loadViewsFrom(__DIR__.'/../resources/views', 'wysio');
+
+        Blade::component('wysio-editor', Editor::class);
+        Blade::directive('wysioAssets', fn (string $bundle) => '<?php echo app(\\'.PageAssets::class.'::class)->render('.($bundle !== '' ? $bundle : 'null').'); ?>');
 
         $this->callAfterResolving('validator', fn (ValidationFactory $factory) => $this->registerRule($factory));
 
