@@ -5,6 +5,7 @@ namespace Wysio\Laravel;
 use Illuminate\Contracts\Config\Repository as Config;
 use Illuminate\Contracts\Foundation\Application;
 use InvalidArgumentException;
+use Wysio\Laravel\Sanitizer\HtmlSanitizer;
 
 /**
  * Entry point behind the Wysio facade: sanitising, rendering and plain-text helpers.
@@ -16,6 +17,21 @@ class Wysio
         private readonly Config $config,
         private readonly Assets $assets,
     ) {}
+
+    /**
+     * Sanitises editor HTML against config('wysio.sanitizer'). Run everything that
+     * comes from the editor through this before storing or rendering it.
+     */
+    public function sanitize(string $html): string
+    {
+        return $this->sanitizer()->sanitize($html);
+    }
+
+    /** A sanitiser configured from config('wysio.sanitizer'), for one-off overrides. */
+    public function sanitizer(): HtmlSanitizer
+    {
+        return new HtmlSanitizer($this->config->get('wysio.sanitizer', []));
+    }
 
     /** The editor version in use: config('wysio.version'), else the bundled build. */
     public function version(): string
