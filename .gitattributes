@@ -1,0 +1,15 @@
+* text=auto eol=lf
+
+# Editor build copied from npm by bin/sync-assets.sh
+/resources/dist/** linguist-generated -diff
+
+# Not shipped in Composer dist archives
+/.github export-ignore
+/bin export-ignore
+/docker export-ignore
+/tests export-ignore
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/CLAUDE.md export-ignore
+/phpunit.xml.dist export-ignore
+/pint.json export-ignore
