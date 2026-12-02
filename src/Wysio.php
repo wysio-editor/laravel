@@ -33,10 +33,32 @@ class Wysio
         return $this->sanitizer()->sanitize($html);
     }
 
-    /** A sanitiser configured from config('wysio.sanitizer'), for one-off overrides. */
+    /**
+     * A sanitiser configured from config('wysio.sanitizer') and the palettes, for
+     * one-off overrides.
+     */
     public function sanitizer(): HtmlSanitizer
     {
-        return new HtmlSanitizer($this->config->get('wysio.sanitizer', []));
+        return new HtmlSanitizer([
+            ...$this->config->get('wysio.sanitizer', []),
+            'text_colors' => $this->palette('text')->names(),
+            'highlight_colors' => $this->palette('highlight')->names(),
+        ]);
+    }
+
+    /** @param  'text'|'highlight'  $kind  A palette from config('wysio.palettes'). */
+    public function palette(string $kind): Palette
+    {
+        return Palette::make($kind, $this->config->get("wysio.palettes.$kind"));
+    }
+
+    /**
+     * CSS for the configured palettes' classes, for pages that display editor content
+     * without loading the editor's stylesheet (which only has the default palettes).
+     */
+    public function paletteCss(): string
+    {
+        return $this->palette('text')->css()."\n".$this->palette('highlight')->css();
     }
 
     /**
@@ -79,7 +101,8 @@ class Wysio
     /**
      * Editor options for createEditor() / data-wysio-options: config('wysio.defaults')
      * with $options on top. Null values fall back to the default, a toolbar preset name
-     * becomes its item list, and a null locale becomes the app locale.
+     * becomes its item list, a null locale becomes the app locale, and custom palettes
+     * from config('wysio.palettes') are added as textColors / highlightColors.
      *
      * @param  array<string, mixed>  $options
      * @return array<string, mixed>
@@ -95,6 +118,13 @@ class Wysio
 
         if (array_key_exists('toolbar', $options)) {
             $options['toolbar'] = $this->toolbar($options['toolbar']);
+        }
+
+        foreach (['text' => 'textColors', 'highlight' => 'highlightColors'] as $kind => $option) {
+            $palette = $this->palette($kind);
+            if (! isset($options[$option]) && ! $palette->isDefault()) {
+                $options[$option] = $palette->toEditorOption();
+            }
         }
 
         return array_filter($options, fn ($value) => $value !== null);
