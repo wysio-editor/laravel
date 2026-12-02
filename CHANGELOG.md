@@ -4,6 +4,8 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-02
+
 First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0`.
 
 ### Added
@@ -41,4 +43,5 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.1...HEAD
+[0.1.0-alpha.1]: https://github.com/wysio-editor/laravel/compare/v0.0.1...v0.1.0-alpha.1
