@@ -1,0 +1,23 @@
+{
+    "name": "wysio/laravel",
+    "description": "Laravel integration for Wysio Editor, a ProseMirror-based WYSIWYG editor.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "wysiwyg", "editor", "rich-text", "prosemirror", "wysio"],
+    "homepage": "https://www.wysio-editor.com",
+    "authors": [
+        {
+            "name": "Rens Verhaeven",
+            "homepage": "https://www.wysio-editor.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Wysio\\Laravel\\": "src/"
+        }
+    },
+    "minimum-stability": "stable"
+}
