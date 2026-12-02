@@ -191,7 +191,7 @@ public function share(Request $request): array
 Other attributes (`class`, `id`, …) go on the wrapper `div`.
 
 - The component renders a `<textarea>` that the editor replaces. Its value stays escaped until the editor has parsed it through its schema, and without JavaScript the textarea still works.
-- When the field has validation errors, the wrapper gets the `wysio-field-invalid` class and the textarea gets `aria-invalid`.
+- When the field has validation errors, the wrapper gets the `wysio-blade-invalid` class and the textarea gets `aria-invalid`.
 - `format="markdown"` loads the larger editor bundle that includes Markdown support, only on pages that need it.
 
 ### Assets

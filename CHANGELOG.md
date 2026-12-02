@@ -4,13 +4,15 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.1] - 2026-12-02
+
 First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0`.
 
 ### Added
 
 - `<x-wysio-editor>` Blade component.
   - Renders a textarea that the editor replaces, and submits HTML, ProseMirror JSON or Markdown.
-  - Supports `old()` input and validation errors (`wysio-field-invalid`, `aria-invalid`), including array names.
+  - Supports `old()` input and validation errors (`wysio-blade-invalid`, `aria-invalid`), including array names.
   - Accepts toolbar presets, locale, label and other editor options.
 - Editor assets.
   - Pushed once per page to configurable stacks, only on pages with an editor.
@@ -41,4 +43,5 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.0.1...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.1...HEAD
+[0.1.0-alpha.1]: https://github.com/wysio-editor/laravel/compare/v0.0.1...v0.1.0-alpha.1

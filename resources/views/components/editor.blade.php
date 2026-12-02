@@ -1,4 +1,4 @@
-<div {{ $attributes->class(['wysio-field', 'wysio-field-invalid' => $hasError()]) }}>
+<div {{ $attributes->class(['wysio-blade', 'wysio-blade-invalid' => $hasError()]) }}>
     <textarea name="{{ $name }}" data-wysio data-wysio-options="{{ $optionsJson() }}"@if ($hasError()) aria-invalid="true"@endif>{{ $content }}</textarea>
 </div>
 @if ($assets['styles'] !== '')
