@@ -4,10 +4,6 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
-### Fixed
-
-- `Wysio::renderMarkdown()` renders fenced and indented code as the editor does, as a paragraph with one inline code per line separated by `<br>`. Before, it wrote a bare `<code>` that the sanitiser left outside any block, so the line breaks were lost.
-
 ## [0.1.0-alpha.4] - 2026-12-03
 
 For use next to `wysio@0.2.0-alpha.4` and `@wysio/vue@0.1.0-alpha.1`.
