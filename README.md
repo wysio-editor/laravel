@@ -190,7 +190,7 @@ public function share(Request $request): array
 | `format` | `html` | What the form submits: `html`, `json` (ProseMirror JSON) or `markdown`. |
 | `toolbar` | `defaults.toolbar` | A preset from `config('wysio.toolbars')`, an array of item names, or `false`. |
 | `placeholder` | `defaults.placeholder` | Shown while the editor is empty. |
-| `locale` | app locale | UI language (`en`, `nl`). |
+| `locale` | app locale | UI language (`en`, `nl`, `fr`). |
 | `label` | | Accessible name of the editing area. |
 | `options` | `[]` | Any other editor option that JSON can hold, such as `sticky` or `toolbarMode`. |
 
@@ -253,7 +253,7 @@ $request->validate([
 
 Validation doesn't change the value: sanitise it before storing it, or use the cast.
 
-Messages reuse Laravel's `validation.required` and `validation.max.string`. The package's own messages are in English and Dutch. To change them, publish them with `php artisan vendor:publish --tag=wysio-lang`.
+Messages reuse Laravel's `validation.required` and `validation.max.string`. The package's own messages are in English, Dutch and French. To change them, publish them with `php artisan vendor:publish --tag=wysio-lang`.
 
 ## Eloquent cast
 
