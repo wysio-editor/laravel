@@ -7,7 +7,7 @@ it('reads the bundled version and integrity hashes from the manifest', function 
     $assets = app(Assets::class);
 
     expect($assets->version())->toMatch('/^\d+\.\d+\.\d+(-[\w.]+)?$/')
-        ->and($assets->files())->toEqualCanonicalizing(['wysio.iife.js', 'wysio.full.iife.js', 'style.css'])
+        ->and($assets->files())->toEqualCanonicalizing(['wysio.iife.js', 'wysio.full.iife.js', 'style.css', 'prose.css'])
         ->and($assets->integrity('style.css'))->toStartWith('sha384-');
 });
 

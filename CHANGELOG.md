@@ -4,6 +4,11 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- `@wysioProseStyles` for pages that display stored content: loads the editor's `prose.css` (for the `wysio-prose` class) and prints the palette CSS in a `<style>` block with Laravel's CSP nonce.
+- `prose.css` in the bundled editor build and the published assets.
+
 ## [0.1.0-alpha.1] - 2026-12-02
 
 First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0`.

@@ -1,0 +1,246 @@
+/*
+ * Wysio content styles: typography for the editing area (.wysio-content) and for
+ * pages that display stored content (.wysio-prose). Included in style.css; also
+ * shipped alone as wysio/prose.css for display pages that don't load the editor.
+ *
+ *   <div class="wysio-prose">…stored HTML…</div>
+ *
+ * The content inherits the page's font and colour. Theme it with the --wysio-*
+ * variables below, on .wysio-prose or an ancestor; data-theme="dark" on it or an
+ * ancestor switches to the dark values.
+ */
+.wysio,
+.wysio-prose {
+  --wysio-muted: #6e7781;
+  --wysio-border: #d0d7de;
+  --wysio-accent: #2563eb;
+  --wysio-link: var(--wysio-accent);
+  --wysio-code-bg: rgb(0 0 0 / 0.06);
+  --wysio-quote-border: #d0d7de;
+}
+
+.wysio-prose {
+  --wysio-table-header-bg: #f6f8fa;
+}
+
+.wysio[data-theme='dark'],
+[data-theme='dark'] .wysio,
+.wysio-prose[data-theme='dark'],
+[data-theme='dark'] .wysio-prose {
+  --wysio-muted: #8b949e;
+  --wysio-border: #30363d;
+  --wysio-accent: #4493f8;
+  --wysio-code-bg: rgb(255 255 255 / 0.1);
+  --wysio-quote-border: #3d444d;
+}
+
+.wysio-prose[data-theme='dark'],
+[data-theme='dark'] .wysio-prose {
+  --wysio-table-header-bg: #161b22;
+}
+
+.wysio-prose {
+  overflow-wrap: break-word;
+}
+
+:is(.wysio-content, .wysio-prose) > :first-child {
+  margin-top: 0;
+}
+
+:is(.wysio-content, .wysio-prose) > :last-child {
+  margin-bottom: 0;
+}
+
+:is(.wysio-content, .wysio-prose) p {
+  margin: 0 0 0.75em;
+}
+
+:is(.wysio-content, .wysio-prose) h1,
+:is(.wysio-content, .wysio-prose) h2,
+:is(.wysio-content, .wysio-prose) h3,
+:is(.wysio-content, .wysio-prose) h4 {
+  line-height: 1.25;
+  margin: 1.25em 0 0.5em;
+}
+
+:is(.wysio-content, .wysio-prose) h1 {
+  font-size: 2em;
+}
+
+:is(.wysio-content, .wysio-prose) h2 {
+  font-size: 1.5em;
+}
+
+:is(.wysio-content, .wysio-prose) h3 {
+  font-size: 1.25em;
+}
+
+:is(.wysio-content, .wysio-prose) h4 {
+  font-size: 1em;
+}
+
+:is(.wysio-content, .wysio-prose) ul,
+:is(.wysio-content, .wysio-prose) ol {
+  margin: 0 0 0.75em;
+  padding-left: 1.5em;
+}
+
+:is(.wysio-content, .wysio-prose) li > p {
+  margin: 0.125em 0;
+}
+
+:is(.wysio-content, .wysio-prose) blockquote {
+  margin: 0 0 0.75em;
+  padding-left: 1em;
+  border-left: 3px solid var(--wysio-quote-border);
+  color: var(--wysio-muted);
+}
+
+:is(.wysio-content, .wysio-prose) code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.1em 0.3em;
+  border-radius: 4px;
+  background: var(--wysio-code-bg);
+}
+
+:is(.wysio-content, .wysio-prose) a {
+  color: var(--wysio-link);
+}
+
+:is(.wysio-content, .wysio-prose) hr {
+  border: none;
+  border-top: 1px solid var(--wysio-border);
+  margin: 1.25em 0;
+}
+
+/* Images */
+:is(.wysio-content, .wysio-prose) img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+:is(.wysio-content, .wysio-prose) img.wysio-image-left {
+  float: left;
+  margin: 0.25em 1em 0.5em 0;
+}
+
+:is(.wysio-content, .wysio-prose) img.wysio-image-right {
+  float: right;
+  margin: 0.25em 0 0.5em 1em;
+}
+
+:is(.wysio-content, .wysio-prose) img.wysio-image-center {
+  display: block;
+  margin: 0.5em auto;
+}
+
+:is(.wysio-content, .wysio-prose)::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* Tables */
+:is(.wysio-content, .wysio-prose) table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 0 0 0.75em;
+  overflow: hidden;
+}
+
+:is(.wysio-content, .wysio-prose) td,
+:is(.wysio-content, .wysio-prose) th {
+  position: relative;
+  min-width: 1em;
+  padding: 0.375em 0.5em;
+  border: 1px solid var(--wysio-border);
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+:is(.wysio-content, .wysio-prose) th {
+  font-weight: 600;
+  text-align: left;
+  background: var(--wysio-table-header-bg);
+}
+
+:is(.wysio-content, .wysio-prose) td > p,
+:is(.wysio-content, .wysio-prose) th > p {
+  margin: 0;
+}
+
+/* Alignment */
+:is(.wysio-content, .wysio-prose) .wysio-align-center,
+.wysio-align-center {
+  text-align: center;
+}
+
+:is(.wysio-content, .wysio-prose) .wysio-align-right,
+.wysio-align-right {
+  text-align: right;
+}
+
+:is(.wysio-content, .wysio-prose) .wysio-align-justify,
+.wysio-align-justify {
+  text-align: justify;
+}
+
+/* Highlight */
+:is(.wysio-content, .wysio-prose) mark {
+  color: inherit;
+  padding: 0 0.1em;
+  border-radius: 2px;
+}
+
+/* Default palettes (custom palettes: paletteCSS()) */
+.wysio-color-gray {
+  color: #868e96;
+}
+.wysio-color-red {
+  color: #e03131;
+}
+.wysio-color-orange {
+  color: #e8590c;
+}
+.wysio-color-green {
+  color: #2f9e44;
+}
+.wysio-color-teal {
+  color: #0c8599;
+}
+.wysio-color-blue {
+  color: #1971c2;
+}
+.wysio-color-violet {
+  color: #6741d9;
+}
+.wysio-color-pink {
+  color: #c2255c;
+}
+.wysio-highlight-yellow {
+  background-color: #ffec99;
+}
+.wysio-highlight-green {
+  background-color: #b2f2bb;
+}
+.wysio-highlight-blue {
+  background-color: #a5d8ff;
+}
+.wysio-highlight-pink {
+  background-color: #fcc2d7;
+}
+.wysio-highlight-orange {
+  background-color: #ffd8a8;
+}
+.wysio-highlight-violet {
+  background-color: #d0bfff;
+}
+.wysio-highlight-red {
+  background-color: #ffc9c9;
+}
+.wysio-highlight-gray {
+  background-color: #e9ecef;
+}
