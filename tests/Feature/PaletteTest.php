@@ -43,7 +43,7 @@ it('feeds the sanitiser', function () {
     config(['wysio.palettes.text' => ['brand' => '#0a7'], 'wysio.palettes.highlight' => ['sun' => '#fff3bf']]);
 
     expect(Wysio::sanitize('<p><span class="wysio-color-brand">a</span><span class="wysio-color-red">b</span><mark class="wysio-highlight-sun">c</mark><mark class="wysio-highlight-yellow">d</mark></p>'))
-        ->toBe('<p><span class="wysio-color-brand">a</span><span>b</span><mark class="wysio-highlight-sun">c</mark><mark>d</mark></p>');
+        ->toBe('<p><span class="wysio-color-brand">a</span>b<mark class="wysio-highlight-sun">c</mark><mark>d</mark></p>');
 });
 
 it('writes CSS like the editor\'s paletteCSS()', function () {

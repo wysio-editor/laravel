@@ -80,6 +80,12 @@ final class Palette
         return array_column($this->colors, 'name');
     }
 
+    /** @return array<string, string> name => light hex value */
+    public function values(): array
+    {
+        return array_column($this->colors, 'value', 'name');
+    }
+
     /** Whether this is the editor's built-in palette, which needs no editor option. */
     public function isDefault(): bool
     {

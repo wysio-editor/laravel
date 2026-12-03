@@ -41,8 +41,8 @@ class Wysio
     {
         return new HtmlSanitizer([
             ...$this->config->get('wysio.sanitizer', []),
-            'text_colors' => $this->palette('text')->names(),
-            'highlight_colors' => $this->palette('highlight')->names(),
+            'text_colors' => $this->palette('text')->values(),
+            'highlight_colors' => $this->palette('highlight')->values(),
         ]);
     }
 

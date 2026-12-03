@@ -103,7 +103,7 @@ describe('XSS payloads are neutralised', function () {
 
     it('keeps the content of wrappers from other editors', function () {
         expect(Wysio::sanitize('<div><p>Kept <font color="red">text</font> <b>bold</b></p><script>alert(1)</script></div>'))
-            ->toBe('<p>Kept text bold</p>');
+            ->toBe('<p>Kept text <strong>bold</strong></p>');
     });
 
     it('drops script, style and unknown elements with their content', function () {
@@ -116,7 +116,7 @@ describe('attributes', function () {
     it('keeps only editor classes on each element', function () {
         expect(Wysio::sanitize('<p class="wysio-align-center btn admin">x</p>'))->toBe('<p class="wysio-align-center">x</p>')
             ->and(Wysio::sanitize('<p class="wysio-color-red">x</p>'))->toBe('<p>x</p>')
-            ->and(Wysio::sanitize('<span class="wysio-color-chartreuse">x</span>'))->toBe('<span>x</span>');
+            ->and(Wysio::sanitize('<span class="wysio-color-chartreuse">x</span>'))->toBe('x');
     });
 
     it('validates numeric attributes', function (string $input, string $expected) {
@@ -125,7 +125,7 @@ describe('attributes', function () {
         ['<ol start="-1"><li>a</li></ol>', '<ol><li>a</li></ol>'],
         ['<ol start="2x"><li>a</li></ol>', '<ol><li>a</li></ol>'],
         ['<table><tbody><tr><td colspan="99999"><p>a</p></td></tr></tbody></table>', '<table><tbody><tr><td><p>a</p></td></tr></tbody></table>'],
-        ['<p><img src="/a.png" width="0" height=" 40 "></p>', '<p><img src="/a.png" height="40" /></p>'],
+        ['<p><img src="/a.png" width="0" height=" 40 "></p>', '<p><img src="/a.png" height="40"></p>'],
     ]);
 
     it('only allows target="_blank" and safe rel values', function () {
@@ -153,7 +153,7 @@ describe('configuration', function () {
         config(['wysio.sanitizer.image_hosts' => ['cdn.example.com']]);
 
         expect(Wysio::sanitize('<img src="https://cdn.example.com/a.png"><img src="https://evil.test/b.png"><img src="/c.png">'))
-            ->toBe('<img src="https://cdn.example.com/a.png" /><img src="/c.png" />');
+            ->toBe('<img src="https://cdn.example.com/a.png"><img src="/c.png">');
     });
 
     it('rejects data images by default', function () {
@@ -172,7 +172,7 @@ describe('configuration', function () {
         config(['wysio.palettes.text' => ['brand' => '#0a7']]);
 
         expect(Wysio::sanitize('<span class="wysio-color-brand">a</span><span class="wysio-color-red">b</span>'))
-            ->toBe('<span class="wysio-color-brand">a</span><span>b</span>');
+            ->toBe('<span class="wysio-color-brand">a</span>b');
     });
 
     it('can remove an element via config', function () {
@@ -231,4 +231,59 @@ describe('fluent overrides', function () {
         expect(html($sanitizer->sanitize('<a href="http://a.test">x</a><img src="https://other.test/a.png"><img src="data:image/gif;base64,R0lGOD==">')))
             ->toBe('<a>x</a><img src="data:image/gif;base64,R0lGOD==">');
     });
+});
+
+describe('output matches the editor', function () {
+    // tests/fixtures/core-sanitize-parity.json: inputs with the editor's getHTML() for them.
+    $fixtures = json_decode(file_get_contents(__DIR__.'/../fixtures/core-sanitize-parity.json'), true)['fixtures'];
+
+    it('for', function (string $input, string $expected) {
+        expect(Wysio::sanitize($input))->toBe($expected);
+    })->with(array_map(fn ($f) => [$f['input'], $f['html']], $fixtures));
+});
+
+describe('inline styles from other editors', function () {
+    it('converts', function (string $input, string $expected) {
+        expect(Wysio::sanitize($input))->toBe($expected);
+    })->with([
+        'bold list item' => ['<ul><li style="font-weight: bold;">x</li></ul>', '<ul><li><strong>x</strong></li></ul>'],
+        'bold cell, around a paragraph' => [
+            "<table style=\"font-weight: bold\">\n<tbody>\n<tr>\n<td><p>a</p></td>\n</tr>\n</tbody>\n</table>",
+            "<table>\n<tbody>\n<tr>\n<td><p><strong>a</strong></p></td>\n</tr>\n</tbody>\n</table>",
+        ],
+        'underline and strike in one declaration' => ['<p><span style="text-decoration: underline line-through">x</span></p>', '<p><u><s>x</s></u></p>'],
+        'nested styled spans (same formatting, other nesting than the editor)' => [
+            '<p><span style="color: #e03131;"><span style="font-weight: bold;">x</span></span></p>',
+            '<p><span class="wysio-color-red"><strong>x</strong></span></p>',
+        ],
+        'bold inside bold' => ['<p><strong>a <span style="font-weight: bold">b</span></strong></p>', '<p><strong>a b</strong></p>'],
+        'style on an editor span' => ['<p><span class="wysio-color-red" style="font-style: italic">x</span></p>', '<p><span class="wysio-color-red"><em>x</em></span></p>'],
+        'unknown colours and properties' => ['<p><span style="color: red; font-family: Arial; background: #ffec99">x</span></p>', '<p>x</p>'],
+        '!important' => ['<p style="text-align: center !important">x</p>', '<p class="wysio-align-center">x</p>'],
+    ]);
+
+    it('uses custom palette values', function () {
+        config(['wysio.palettes.text' => ['brand' => '#0a7']]);
+
+        expect(Wysio::sanitize('<p><span style="color: #00aa77">a</span><span style="color: #e03131">b</span></p>'))
+            ->toBe('<p><span class="wysio-color-brand">a</span>b</p>');
+    });
+
+    it('never lets a style through', function () {
+        expect(Wysio::sanitize('<p style="text-align: center; background: url(javascript:alert(1))"><span style="color: #e03131; behavior: url(x.htc)">x</span></p>'))
+            ->toBe('<p class="wysio-align-center"><span class="wysio-color-red">x</span></p>');
+    });
+});
+
+describe('serialisation like the editor', function () {
+    it('writes', function (string $input, string $expected) {
+        expect(Wysio::sanitize($input))->toBe($expected);
+    })->with([
+        'apostrophes, quotes and backticks as is' => ['<p>auto\'s, "quotes", a `b`</p>', '<p>auto\'s, "quotes", a `b`</p>'],
+        'quotes in attributes encoded' => ['<p><img src="/a.png" alt="say &quot;hi&quot; `x`"></p>', '<p><img src="/a.png" alt="say &quot;hi&quot; `x`"></p>'],
+        'empty attributes with a value' => ['<p><img src="/a.png" alt=""></p>', '<p><img src="/a.png" alt=""></p>'],
+        'void elements without a slash' => ['<p>a<br>b</p><hr>', '<p>a<br>b</p><hr>'],
+        'nbsp as entity' => ["<p>a\u{A0}b&nbsp;c</p>", '<p>a&nbsp;b&nbsp;c</p>'],
+        'markup characters still encoded' => ['<p>&lt;script&gt; &amp; 5 &gt; 4</p>', '<p>&lt;script&gt; &amp; 5 &gt; 4</p>'],
+    ]);
 });
