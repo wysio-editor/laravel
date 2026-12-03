@@ -4,10 +4,18 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-03
+
+For use next to `wysio@0.2.0-alpha.2` and `@wysio/vue@0.1.0-alpha.0`.
+
 ### Added
 
 - `@wysioProseStyles` for pages that display stored content: loads the editor's `prose.css` (for the `wysio-prose` class) and prints the palette CSS in a `<style>` block with Laravel's CSP nonce.
 - `prose.css` in the bundled editor build and the published assets.
+
+### Changed
+
+- Bundled editor build updated to `wysio@0.2.0-alpha.2`. Apps that publish the assets locally get the new files on `composer update` through the `laravel-assets` tag; otherwise run `php artisan vendor:publish --tag=wysio-assets --force`.
 
 ## [0.1.0-alpha.1] - 2026-12-02
 
@@ -48,5 +56,6 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.1...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.2...HEAD
+[0.1.0-alpha.2]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/wysio-editor/laravel/compare/v0.0.1...v0.1.0-alpha.1
