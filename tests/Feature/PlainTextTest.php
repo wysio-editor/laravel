@@ -31,3 +31,20 @@ it('renders GFM tables and strikethrough', function () {
     expect(str_replace("\n", '', $html))
         ->toBe('<table><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td><s>2</s></td></tr></tbody></table>');
 });
+
+it('renders code blocks as the editor does: a paragraph of inline code lines', function (string $markdown, string $editorHtml) {
+    // Expected values: the editor's getHTML() after setContent($markdown, { format: 'markdown' }).
+    expect(str_replace([">\n<", '<br />', '&#61;'], ['><', '<br>', '='], trim(Wysio::renderMarkdown($markdown))))->toBe($editorHtml);
+})->with([
+    'fenced, after a paragraph' => [
+        "**Stack trace:**\n```\n#0 app/Foo.php(12)\n#1 {main}\n```",
+        '<p><strong>Stack trace:</strong></p><p><code>#0 app/Foo.php(12)</code><br><code>#1 {main}</code></p>',
+    ],
+    'with a language, an empty line and markup' => [
+        "```php\na < b\n\n  indented\n```",
+        '<p><code>a &lt; b</code><br><br><code> indented</code></p>',
+    ],
+    'indented' => ["    indented code\n    line 2", '<p><code>indented code</code><br><code>line 2</code></p>'],
+    'in a list item' => ["- item\n\n  ```\n  x\n  ```", '<ul><li><p>item</p><p><code>x</code></p></li></ul>'],
+    'spaces and tabs collapse' => ["```\nx  =   1\n\ty\n```", '<p><code>x = 1</code><br><code> y</code></p>'],
+]);
