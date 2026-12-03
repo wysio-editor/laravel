@@ -10,6 +10,8 @@
  * variables below, on .wysio-prose or an ancestor. data-theme="dark" on it or an
  * ancestor switches to the dark values; data-theme="auto" follows the OS setting
  * (prefers-color-scheme). Without data-theme, the light values apply.
+ * data-theme="light" inside a dark or auto theme (a white card, a print preview)
+ * switches back to the light values, palette colours included.
  */
 .wysio,
 .wysio-prose {
@@ -26,9 +28,9 @@
 }
 
 .wysio[data-theme='dark'],
-[data-theme='dark'] .wysio,
+[data-theme='dark'] .wysio:not([data-theme='light']),
 .wysio-prose[data-theme='dark'],
-[data-theme='dark'] .wysio-prose {
+[data-theme='dark'] .wysio-prose:not([data-theme='light']) {
   --wysio-muted: #8b949e;
   --wysio-border: #30363d;
   --wysio-accent: #4493f8;
@@ -37,7 +39,7 @@
 }
 
 .wysio-prose[data-theme='dark'],
-[data-theme='dark'] .wysio-prose {
+[data-theme='dark'] .wysio-prose:not([data-theme='light']) {
   --wysio-table-header-bg: #161b22;
 }
 
@@ -345,6 +347,59 @@
   }
 }
 
+/* data-theme="light" inside a dark or auto theme: the light text colours again. */
+[data-theme='dark'] [data-theme='light'] .wysio-color-gray {
+  color: #868e96;
+}
+[data-theme='dark'] [data-theme='light'] .wysio-color-red {
+  color: #e03131;
+}
+[data-theme='dark'] [data-theme='light'] .wysio-color-orange {
+  color: #e8590c;
+}
+[data-theme='dark'] [data-theme='light'] .wysio-color-green {
+  color: #2f9e44;
+}
+[data-theme='dark'] [data-theme='light'] .wysio-color-teal {
+  color: #0c8599;
+}
+[data-theme='dark'] [data-theme='light'] .wysio-color-blue {
+  color: #1971c2;
+}
+[data-theme='dark'] [data-theme='light'] .wysio-color-violet {
+  color: #6741d9;
+}
+[data-theme='dark'] [data-theme='light'] .wysio-color-pink {
+  color: #c2255c;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='auto'] [data-theme='light'] .wysio-color-gray {
+    color: #868e96;
+  }
+  [data-theme='auto'] [data-theme='light'] .wysio-color-red {
+    color: #e03131;
+  }
+  [data-theme='auto'] [data-theme='light'] .wysio-color-orange {
+    color: #e8590c;
+  }
+  [data-theme='auto'] [data-theme='light'] .wysio-color-green {
+    color: #2f9e44;
+  }
+  [data-theme='auto'] [data-theme='light'] .wysio-color-teal {
+    color: #0c8599;
+  }
+  [data-theme='auto'] [data-theme='light'] .wysio-color-blue {
+    color: #1971c2;
+  }
+  [data-theme='auto'] [data-theme='light'] .wysio-color-violet {
+    color: #6741d9;
+  }
+  [data-theme='auto'] [data-theme='light'] .wysio-color-pink {
+    color: #c2255c;
+  }
+}
+
 
 .wysio {
   --wysio-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -364,8 +419,6 @@
   --wysio-error: #cf222e;
   --wysio-popover-bg: var(--wysio-bg);
   --wysio-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
-  --wysio-min-height: 10rem;
-  --wysio-padding: 0.75rem 1rem;
 
   position: relative;
   display: block;
@@ -380,7 +433,7 @@
 }
 
 .wysio[data-theme='dark'],
-[data-theme='dark'] .wysio {
+[data-theme='dark'] .wysio:not([data-theme='light']) {
   --wysio-bg: #0d1117;
   --wysio-fg: #e6edf3;
   --wysio-tool-active-fg: #79b8ff;
@@ -499,8 +552,8 @@ wysio-editor {
 /* Editing area (includes the essentials of prosemirror-view/style/prosemirror.css) */
 .wysio-content {
   position: relative;
-  min-height: var(--wysio-min-height);
-  padding: var(--wysio-padding);
+  min-height: var(--wysio-min-height, 10rem);
+  padding: var(--wysio-padding, 0.75rem 1rem);
   outline: none;
   word-wrap: break-word;
   white-space: pre-wrap;
@@ -850,8 +903,8 @@ wysio-editor {
   display: block;
   box-sizing: border-box;
   width: 100%;
-  min-height: var(--wysio-min-height);
-  padding: var(--wysio-padding);
+  min-height: var(--wysio-min-height, 10rem);
+  padding: var(--wysio-padding, 0.75rem 1rem);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.8125rem;
   line-height: 1.5;
