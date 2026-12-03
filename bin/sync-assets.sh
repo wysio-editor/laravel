@@ -36,7 +36,13 @@ integrity="$(cd "$work/pack" && npm pack "${PACKAGE}@${version}" --json --silent
     | node -e '
         // npm <= 10 prints an array, npm 11 an object keyed by package name.
         const out = JSON.parse(require("fs").readFileSync(0, "utf8"));
-        process.stdout.write((Array.isArray(out) ? out[0] : Object.values(out)[0]).integrity);
+        const packed = Array.isArray(out) ? out[0] : Object.values(out)[0];
+        if (!packed || !packed.integrity) {
+            // e.g. a tarball that is not on the registry yet right after publishing
+            console.error("npm pack failed: " + (out.error ? out.error.summary : JSON.stringify(out)));
+            process.exit(1);
+        }
+        process.stdout.write(packed.integrity);
     ')"
 
 members=()
