@@ -46,11 +46,13 @@ class WysioServiceProvider extends ServiceProvider
                 __DIR__.'/../lang' => $this->app->langPath('vendor/wysio'),
             ], 'wysio-lang');
 
-            // Also under `laravel-assets`: the default Laravel app republishes that tag
-            // on `composer update`, so published files follow package updates.
+            // The first publish is explicit (`--tag=wysio-assets`, for the Blade component).
+            // After that the files are also under `laravel-assets`, which the default
+            // Laravel app republishes on `composer update`, so they follow package
+            // updates. Apps that load the editor from npm never get them.
             $this->publishes([
                 Assets::bundled()->distPath() => public_path('vendor/wysio'),
-            ], ['wysio-assets', 'laravel-assets']);
+            ], is_dir(public_path('vendor/wysio')) ? ['wysio-assets', 'laravel-assets'] : 'wysio-assets');
         }
     }
 
