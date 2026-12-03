@@ -82,7 +82,9 @@ return [
     |--------------------------------------------------------------------------
     |
     | The only colours the editor offers for text and highlights, as
-    | name => hex value (or name => ['value' => ..., 'label' => ...]).
+    | name => hex value (or name => ['value' => ..., 'label' => ..., 'dark' => ...]).
+    | 'dark' is the colour in the editor's dark theme (data-theme="dark", or
+    | "auto" with a dark OS setting); built-in colours keep their own dark value.
     | Names (a-z, digits, -) become classes: wysio-color-{name} and
     | wysio-highlight-{name}. The same list drives the editor, the sanitiser
     | and Wysio::paletteCss() for pages that display the content.

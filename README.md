@@ -289,7 +289,7 @@ The text colour and highlight pickers only offer the colours in the config:
 'palettes' => [
     'text' => [
         'brand' => '#0a7',
-        'ink' => ['value' => '#343a40', 'label' => 'Ink'],
+        'ink' => ['value' => '#343a40', 'label' => 'Ink', 'dark' => '#ced4da'],
     ],
     'highlight' => [
         'sun' => '#fff3bf',
@@ -298,6 +298,8 @@ The text colour and highlight pickers only offer the colours in the config:
 ```
 
 This one list drives the editor (the Blade component passes custom palettes on), the sanitiser (only these `wysio-color-*` and `wysio-highlight-*` classes survive) and the CSS. The defaults are the editor's own 8 text and 8 highlight colours. Names may contain `a-z`, digits and `-`. Values must be hex colours.
+
+Add `'dark' => '#…'` to a colour (array form) for its value in the editor's dark theme (`data-theme="dark"`, or `"auto"` with a dark OS setting). The built-in text colours keep their own lighter dark values. Highlights get a readable text colour (dark or white, by contrast with the highlight) automatically.
 
 The editor's stylesheet only has the default colours. Pages that display content with custom colours need their CSS:
 

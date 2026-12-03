@@ -4,6 +4,14 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+### Added
+
+- Palette colours accept a `dark` value (`'ink' => ['value' => '#343a40', 'dark' => '#ced4da']`) for the editor's dark theme. The built-in text colours keep their own dark values.
+
+### Changed
+
+- `Wysio::paletteCss()` writes the same CSS as the editor's `paletteCSS()`: highlights also set a readable text colour (`--wysio-highlight-fg`), and colours with a dark value get rules for `data-theme="dark"` and `data-theme="auto"`.
+
 ## [0.1.0-alpha.3] - 2026-12-03
 
 For use next to `wysio@0.2.0-alpha.3` and `@wysio/vue@0.1.0-alpha.0`.
