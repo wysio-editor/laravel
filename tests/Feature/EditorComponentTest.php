@@ -208,6 +208,32 @@ describe('assets', function () {
             ->toContain('Wysio.autoInit()');
     });
 
+    it('renders prose.css and the palette CSS with @wysioProseStyles', function () {
+        config(['wysio.palettes.text' => ['brand' => '#0a7']]);
+        $version = app(Assets::class)->version();
+        $html = Blade::render('@wysioProseStyles');
+
+        expect($html)->toContain('<link rel="stylesheet" href="http://localhost/vendor/wysio/prose.css?v='.$version.'">')
+            ->toContain('<style>')
+            ->toContain('.wysio-color-brand')
+            ->not->toContain('style.css')
+            ->not->toContain('<script');
+    });
+
+    it('uses jsDelivr with SRI for @wysioProseStyles in CDN mode', function () {
+        config(['wysio.assets' => 'cdn']);
+        $assets = app(Assets::class);
+
+        expect(Blade::render('@wysioProseStyles'))
+            ->toContain('href="https://cdn.jsdelivr.net/npm/wysio@'.$assets->version().'/dist/prose.css" integrity="'.$assets->integrity('prose.css').'" crossorigin="anonymous"');
+    });
+
+    it('adds the CSP nonce to the palette style of @wysioProseStyles', function () {
+        Vite::useCspNonce('n0nce');
+
+        expect(Blade::render('@wysioProseStyles'))->toContain('<style nonce="n0nce">');
+    });
+
     it('can force the full bundle with @wysioAssets(\'full\')', function () {
         expect(Blade::render("@wysioAssets('full')"))->toContain('wysio.full.iife.js');
     });

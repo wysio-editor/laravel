@@ -10,7 +10,7 @@
 set -euo pipefail
 
 PACKAGE=wysio
-FILES=(wysio.iife.js wysio.full.iife.js style.css)
+FILES=(wysio.iife.js wysio.full.iife.js style.css prose.css)
 
 spec="${1:-}"
 if [ -z "$spec" ]; then

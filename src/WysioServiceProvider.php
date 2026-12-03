@@ -33,6 +33,7 @@ class WysioServiceProvider extends ServiceProvider
 
         Blade::component('wysio-editor', Editor::class);
         Blade::directive('wysioAssets', fn (string $bundle) => '<?php echo app(\\'.PageAssets::class.'::class)->render('.($bundle !== '' ? $bundle : 'null').'); ?>');
+        Blade::directive('wysioProseStyles', fn () => '<?php echo app(\\'.PageAssets::class.'::class)->proseStyles(); ?>');
 
         $this->callAfterResolving('validator', fn (ValidationFactory $factory) => $this->registerRule($factory));
 

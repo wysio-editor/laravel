@@ -71,9 +71,24 @@ class PageAssets
         return $this->styleTag().$this->scriptTag($bundle).$this->initScript();
     }
 
-    public function styleTag(): string
+    /** @param  'style.css'|'prose.css'  $file */
+    public function styleTag(string $file = 'style.css'): string
     {
-        return '<link rel="stylesheet" href="'.e($this->url('style.css')).'"'.$this->integrity('style.css').'>'."\n";
+        return '<link rel="stylesheet" href="'.e($this->url($file)).'"'.$this->integrity($file).'>'."\n";
+    }
+
+    /**
+     * For @wysioProseStyles on pages that display stored content: the content styles
+     * (prose.css, for the `wysio-prose` class) and the configured palettes' classes.
+     * The editor's style.css already includes prose.css, so pages with an editor
+     * don't need this, but it does no harm.
+     */
+    public function proseStyles(): string
+    {
+        $nonce = $this->nonce();
+
+        return $this->styleTag('prose.css')
+            .'<style'.($nonce ? ' nonce="'.e($nonce).'"' : '').'>'.$this->wysio->paletteCss().'</style>'."\n";
     }
 
     /** @param  'core'|'full'  $bundle */

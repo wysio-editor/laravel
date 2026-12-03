@@ -106,10 +106,16 @@ class Post extends Model
 Render it. The stored HTML is already sanitised:
 
 ```blade
-<article class="wysio-content">{!! $post->body !!}</article>
+<article class="wysio-prose">{!! $post->body !!}</article>
 ```
 
-Pages that display content need the editor's rules for alignment, image and colour classes. Include `vendor/wysio/style.css` there too, or copy those rules into your own CSS. Image alignment is scoped to the `wysio-content` class, which also applies the editor's padding, minimum height and `white-space: break-spaces`. Override those for display pages if they don't suit your layout.
+The `wysio-prose` class gives stored content the editor's typography and its alignment, image, table and colour rules, without the editing area's padding, minimum height and whitespace handling. Load its styles in the `<head>` of display pages:
+
+```blade
+@wysioProseStyles
+```
+
+This adds `prose.css` (local or CDN, following the `assets` config) and a `<style>` block with the CSS for your [colour palettes](#colour-palettes), with Laravel's CSP nonce. Pages with an editor already get these rules from the editor's stylesheet. To bundle the styles yourself instead, import `wysio/prose.css` from npm and add `Wysio::paletteCss()` to your CSS.
 
 ## Quick start: Vue / Inertia
 
@@ -299,7 +305,7 @@ The editor's stylesheet only has the default colours. Pages that display content
 Wysio::paletteCss(); // .wysio-color-brand { color: #00aa77; } …
 ```
 
-Add the output to your stylesheet, or print it in a `<style>` block in your layout.
+`@wysioProseStyles` prints it for you. Otherwise add the output to your stylesheet, or print it in a `<style>` block in your layout.
 
 ## Configuration
 
