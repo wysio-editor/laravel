@@ -4,6 +4,14 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3] - 2026-12-03
+
+For use next to `wysio@0.2.0-alpha.3` and `@wysio/vue@0.1.0-alpha.0`.
+
+### Fixed
+
+- Bundled editor build updated to `wysio@0.2.0-alpha.3`: lists keep their bullets and numbers under CSS resets such as Tailwind's preflight, in the editor and in `wysio-prose` content. Apps that publish the assets locally get the new files on `composer update` through the `laravel-assets` tag; otherwise run `php artisan vendor:publish --tag=wysio-assets --force`.
+
 ## [0.1.0-alpha.2] - 2026-12-03
 
 For use next to `wysio@0.2.0-alpha.2` and `@wysio/vue@0.1.0-alpha.0`.
@@ -56,6 +64,7 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.2...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.3...HEAD
+[0.1.0-alpha.3]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.2...v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/wysio-editor/laravel/compare/v0.0.1...v0.1.0-alpha.1

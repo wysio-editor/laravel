@@ -85,6 +85,23 @@
   padding-left: 1.5em;
 }
 
+/* Explicit markers: CSS resets such as Tailwind's preflight set `list-style: none`. */
+:is(.wysio-content, .wysio-prose) ul {
+  list-style-type: disc;
+}
+
+:is(.wysio-content, .wysio-prose) :is(ul, ol) ul {
+  list-style-type: circle;
+}
+
+:is(.wysio-content, .wysio-prose) :is(ul, ol) :is(ul, ol) ul {
+  list-style-type: square;
+}
+
+:is(.wysio-content, .wysio-prose) ol {
+  list-style-type: decimal;
+}
+
 :is(.wysio-content, .wysio-prose) li > p {
   margin: 0.125em 0;
 }
