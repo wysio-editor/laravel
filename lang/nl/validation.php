@@ -1,6 +1,6 @@
 <?php
 
 return [
-    'invalid' => 'Het :attribute veld moet geldige :format-inhoud bevatten.',
-    'too_large' => 'Het :attribute veld is te groot.',
+    'invalid' => 'Het veld :attribute moet geldige :format-inhoud bevatten.',
+    'too_large' => 'Het veld :attribute is te groot.',
 ];

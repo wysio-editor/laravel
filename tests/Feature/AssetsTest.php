@@ -33,11 +33,29 @@ describe('vendor:publish', function () {
     beforeEach(fn () => File::deleteDirectory(public_path('vendor/wysio')));
     afterEach(fn () => File::deleteDirectory(public_path('vendor/wysio')));
 
-    it('publishes the assets under the publish tag', function (string $tag) {
-        $this->artisan('vendor:publish', ['--tag' => $tag, '--force' => true])->assertSuccessful();
+    it('publishes the assets under wysio-assets', function () {
+        $this->artisan('vendor:publish', ['--tag' => 'wysio-assets', '--force' => true])->assertSuccessful();
 
         foreach ([...app(Assets::class)->files(), 'manifest.json', 'LICENSE'] as $file) {
             expect(public_path("vendor/wysio/$file"))->toBeFile();
         }
-    })->with(['wysio-assets', 'laravel-assets']);
+    });
+
+    it('leaves apps that never published the assets alone under laravel-assets', function () {
+        $this->refreshApplication();
+        $this->artisan('vendor:publish', ['--tag' => 'laravel-assets', '--force' => true])->assertSuccessful();
+
+        expect(public_path('vendor/wysio'))->not->toBeDirectory();
+    });
+
+    it('updates published assets under laravel-assets (composer update)', function () {
+        File::ensureDirectoryExists(public_path('vendor/wysio'));
+        File::put(public_path('vendor/wysio/style.css'), 'outdated');
+        $this->refreshApplication();
+
+        $this->artisan('vendor:publish', ['--tag' => 'laravel-assets', '--force' => true])->assertSuccessful();
+
+        expect(File::get(public_path('vendor/wysio/style.css')))->not->toBe('outdated')
+            ->and(public_path('vendor/wysio/wysio.iife.js'))->toBeFile();
+    });
 });

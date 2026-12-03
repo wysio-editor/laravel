@@ -167,7 +167,7 @@ it('translates its own messages', function (string $locale, string $message) {
 
     expect(errors('nope', new WysioContent('json')))->toBe([$message]);
 })->with([
-    'Dutch' => ['nl', 'Het body veld moet geldige JSON-inhoud bevatten.'],
+    'Dutch' => ['nl', 'Het veld body moet geldige JSON-inhoud bevatten.'],
     'French' => ['fr', 'Le champ body doit contenir un contenu JSON valide.'],
 ]);
 

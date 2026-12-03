@@ -42,7 +42,7 @@ For the Blade component, publish the editor's script and stylesheet to `public/v
 php artisan vendor:publish --tag=wysio-assets
 ```
 
-The published files are also tagged `laravel-assets`. The default Laravel `composer.json` republishes that tag after every `composer update`, so the published editor stays in step with the package. If your app doesn't have that `post-update-cmd` hook, add it or republish `wysio-assets` after updating.
+Once published, the files are also tagged `laravel-assets`. The default Laravel `composer.json` republishes that tag after every `composer update`, so the published editor stays in step with the package. If your app doesn't have that `post-update-cmd` hook, add it or republish `wysio-assets` after updating. Apps that never publish `wysio-assets`, such as Vue / Inertia apps that load the editor from npm, get no files in `public`.
 
 To change the defaults, publish the config:
 
