@@ -4,6 +4,27 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.6] - 2026-12-03
+
+For use next to `wysio@0.2.0-alpha.6` and `@wysio/vue@0.1.0-alpha.2`.
+
+### Added
+
+- `sanitizer.remove_elements` config, applied on top of the allow-list: for example `['img']` when the editor runs with `removePlugins: ['image']`.
+- `HtmlSanitizer::DEFAULT_ELEMENTS`, the default allow-list (the editor's schema). It applies when the config has no `elements`, so an app's `config/wysio.php` can hold only its differences. The shipped config references it, so a published config follows future versions.
+
+### Changed
+
+- `Wysio::sanitize()` output has the editor's block structure:
+  - inline content at the top level and in `li`, `td`, `th` and `blockquote` is wrapped in `<p>`, and whitespace between blocks is removed;
+  - a mark nested in the same mark is unwrapped;
+  - `h5`/`h6` become `h4`, and `div`/`section`/… wrappers that hold only inline content become paragraphs.
+
+  A record opened and saved in the editor without changes now stays byte-for-byte the same as sanitised content.
+- Links: `rel` follows `target` as in the editor. Links with `target="_blank"` get `rel="noopener noreferrer"`, and other links get no `rel`, so `nofollow`, `ugc` and `sponsored` are no longer kept.
+- `Wysio::renderMarkdown()` keeps spaces and tabs in code lines, as the editor does now. Its output no longer has newlines between blocks.
+- Bundled editor build updated to `wysio@0.2.0-alpha.6`: inline code keeps its spaces, `.wysio-prose` shows them, and `text-decoration: underline line-through` gives both marks.
+
 ## [0.1.0-alpha.5] - 2026-12-03
 
 For use next to `wysio@0.2.0-alpha.5` and `@wysio/vue@0.1.0-alpha.2`.
@@ -109,7 +130,8 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.5...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.6...HEAD
+[0.1.0-alpha.6]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.5...v0.1.0-alpha.6
 [0.1.0-alpha.5]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.4...v0.1.0-alpha.5
 [0.1.0-alpha.4]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.3...v0.1.0-alpha.4
 [0.1.0-alpha.3]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.2...v0.1.0-alpha.3

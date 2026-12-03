@@ -141,6 +141,8 @@
   padding: 0.1em 0.3em;
   border-radius: 4px;
   background: var(--wysio-code-bg);
+  /* Keep the spaces in code (indentation), as the editor stores them. */
+  white-space: break-spaces;
 }
 
 :is(.wysio-content, .wysio-prose) a {
