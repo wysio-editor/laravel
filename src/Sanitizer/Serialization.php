@@ -11,8 +11,14 @@ namespace Wysio\Laravel\Sanitizer;
  *   their full-width forms, and `"` outside attributes) are written as themselves;
  *   only `&`, `<`, `>` (and `"` in attributes, as `&quot;`) stay encoded, plus `&nbsp;`;
  * - void elements end in `>` instead of ` />`, and empty attributes are `alt=""`;
- * - spans without attributes are unwrapped, and empty inline formatting is removed,
- *   as the editor never writes either.
+ * - spans without attributes are unwrapped, a mark inside the same mark (`<strong>` in
+ *   `<strong>`) is unwrapped, and empty inline formatting is removed, as the editor
+ *   never writes those;
+ * - inline content at the top level and directly in `li`, `td`, `th` and `blockquote`
+ *   is wrapped in `<p>`, and whitespace between blocks is removed, as in the editor's
+ *   schema;
+ * - links get `rel="noopener noreferrer"` with `target="_blank"` and no `rel` otherwise,
+ *   in the editor's attribute order (href, target, rel).
  *
  * Only for the sanitiser's own output: well-formed, with double-quoted attribute values
  * in which `<` and `>` are encoded, so tags can be matched with a pattern.
@@ -29,13 +35,28 @@ final class Serialization
     /** Inline elements the editor never writes empty. */
     private const EMPTY_INLINE = '#<(strong|em|u|s|code|span|mark|a)(?: [^>]*)?></\1>#';
 
+    /** Inline elements: the editor's marks and nodes, and phrasing elements an app may allow. */
+    private const INLINE = [
+        'strong', 'em', 'u', 's', 'code', 'span', 'mark', 'a', 'br', 'img',
+        'sup', 'sub', 'small', 'abbr', 'kbd', 'q', 'cite', 'dfn', 'var', 'samp', 'time', 'data',
+        'bdi', 'bdo', 'b', 'i', 'del', 'ins', 'font', 'big', 'tt', 'label', 'wbr',
+    ];
+
+    /** Marks the editor never nests in themselves. */
+    private const MARKS = ['strong', 'em', 'u', 's', 'code'];
+
+    /** Blocks whose inline content the editor wraps in a paragraph (plus the top level). */
+    private const CONTAINERS = ['li', 'td', 'th', 'blockquote'];
+
+    /** Blocks that only hold other blocks: whitespace in them is dropped. */
+    private const STRUCTURAL = ['ul', 'ol', 'table', 'thead', 'tbody', 'tfoot', 'tr'];
+
+    private const VOID = ['br', 'img', 'hr', 'wbr'];
+
     public static function likeEditor(string $html): string
     {
-        $html = self::unwrapBareSpans($html);
-
-        do {
-            $html = preg_replace(self::EMPTY_INLINE, '', $previous = $html) ?? $previous;
-        } while ($html !== $previous);
+        $html = self::structure(self::removeEmptyInline($html));
+        $html = self::removeEmptyInline($html);
 
         $parts = preg_split('/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$html];
         foreach ($parts as $i => $part) {
@@ -43,6 +64,150 @@ final class Serialization
         }
 
         return implode('', $parts);
+    }
+
+    private static function removeEmptyInline(string $html): string
+    {
+        do {
+            $html = preg_replace(self::EMPTY_INLINE, '', $previous = $html) ?? $previous;
+        } while ($html !== $previous);
+
+        return $html;
+    }
+
+    /**
+     * One pass over the tags: drops bare spans and nested duplicate marks, wraps loose
+     * inline content in paragraphs, drops whitespace between blocks, normalises links.
+     */
+    private static function structure(string $html): string
+    {
+        $tokens = preg_split('/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$html];
+        $out = '';
+        /** @var list<array{tag: string, dropped: bool, auto: bool}> $stack */
+        $stack = [];
+        $rootAuto = false;
+
+        // The nearest block around the current position: its stack index, or -1 for the top level.
+        $block = function () use (&$stack): int {
+            for ($i = count($stack) - 1; $i >= 0; $i--) {
+                if (! $stack[$i]['dropped'] && ! in_array($stack[$i]['tag'], self::INLINE, true)) {
+                    return $i;
+                }
+            }
+
+            return -1;
+        };
+        $tagOf = function (int $i) use (&$stack): string {
+            return $i < 0 ? '#root' : $stack[$i]['tag'];
+        };
+        $wraps = function (int $i) use (&$stack): bool {
+            return $i < 0 || in_array($stack[$i]['tag'], self::CONTAINERS, true);
+        };
+        $isAuto = function (int $i) use (&$stack, &$rootAuto): bool {
+            return $i < 0 ? $rootAuto : $stack[$i]['auto'];
+        };
+        $setAuto = function (int $i, bool $value) use (&$stack, &$rootAuto): void {
+            $i < 0 ? $rootAuto = $value : $stack[$i]['auto'] = $value;
+        };
+        $openParagraph = function () use ($block, $wraps, $isAuto, $setAuto, &$out): void {
+            $i = $block();
+            if ($wraps($i) && ! $isAuto($i)) {
+                $out .= '<p>';
+                $setAuto($i, true);
+            }
+        };
+        $closeParagraph = function (int $i) use ($isAuto, $setAuto, &$out): void {
+            if ($isAuto($i)) {
+                $out .= '</p>';
+                $setAuto($i, false);
+            }
+        };
+
+        foreach ($tokens as $n => $token) {
+            if ($n % 2 === 0) {
+                if ($token === '') {
+                    continue;
+                }
+                $i = $block();
+                $blockContext = $wraps($i) || in_array($tagOf($i), self::STRUCTURAL, true);
+                if ($blockContext && ! $isAuto($i) && trim($token, " \t\n\r\f") === '') {
+                    continue;
+                }
+                $openParagraph();
+                $out .= $token;
+
+                continue;
+            }
+
+            if (str_starts_with($token, '</')) {
+                $entry = array_pop($stack);
+                if ($entry === null || $entry['dropped']) {
+                    continue;
+                }
+                if ($entry['auto']) {
+                    $out .= '</p>';
+                }
+                $out .= $token;
+
+                continue;
+            }
+
+            preg_match('#^<([a-z][a-z0-9-]*)#', $token, $m);
+            $tag = $m[1] ?? '';
+            $void = in_array($tag, self::VOID, true) || str_ends_with($token, '/>');
+
+            $dropped = $token === '<span>' || (in_array($tag, self::MARKS, true)
+                && array_filter($stack, fn ($e) => ! $e['dropped'] && $e['tag'] === $tag) !== []);
+            if ($dropped) {
+                $stack[] = ['tag' => $tag, 'dropped' => true, 'auto' => false];
+
+                continue;
+            }
+
+            if ($tag === 'a') {
+                $token = self::link($token);
+            }
+
+            if (in_array($tag, self::INLINE, true)) {
+                $openParagraph();
+            } else {
+                $closeParagraph($block());
+            }
+            $out .= $token;
+            if (! $void) {
+                $stack[] = ['tag' => $tag, 'dropped' => false, 'auto' => false];
+            }
+        }
+
+        if ($rootAuto) {
+            $out .= '</p>';
+        }
+
+        return $out;
+    }
+
+    /** `<a>` with the editor's attributes and order: href, target, rel (from target). */
+    private static function link(string $tag): string
+    {
+        preg_match_all('/\s([a-z][a-z0-9-]*)(?:="([^"]*)")?/', substr($tag, 2), $m, PREG_SET_ORDER);
+        $attributes = [];
+        foreach ($m as $attribute) {
+            $attributes[$attribute[1]] = $attribute[2] ?? '';
+        }
+        unset($attributes['rel']);
+        $ordered = array_intersect_key($attributes, ['href' => 1, 'target' => 1]);
+        $ordered = ['href' => $ordered['href'] ?? null, 'target' => $ordered['target'] ?? null];
+        if ($ordered['target'] === '_blank') {
+            $ordered['rel'] = 'noopener noreferrer';
+        }
+        $all = array_filter($ordered, fn ($v) => $v !== null) + $attributes;
+
+        $out = '<a';
+        foreach ($all as $name => $value) {
+            $out .= " $name=\"$value\"";
+        }
+
+        return $out.'>';
     }
 
     private static function text(string $text): string
@@ -67,23 +232,5 @@ final class Serialization
         }, $tag) ?? $tag;
 
         return str_ends_with($tag, ' />') ? substr($tag, 0, -3).'>' : $tag;
-    }
-
-    private static function unwrapBareSpans(string $html): string
-    {
-        if (! str_contains($html, '<span>')) {
-            return $html;
-        }
-
-        $stack = [];
-
-        return preg_replace_callback('#<span(?: [^>]*)?>|</span>#', function (array $m) use (&$stack) {
-            if ($m[0] === '</span>') {
-                return array_pop($stack) ? '' : '</span>';
-            }
-            $stack[] = $m[0] === '<span>';
-
-            return $m[0] === '<span>' ? '' : $m[0];
-        }, $html) ?? $html;
     }
 }

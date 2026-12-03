@@ -1,5 +1,5 @@
 {
-  "generatedWith": "wysio@0.2.0-alpha.4 getHTML()",
+  "generatedWith": "wysio@0.2.0-alpha.5 + wysio#27 getHTML()",
   "fixtures": {
     "punctuation": {
       "input": "<p>auto's and \"quotes\", a `b` & c, 1+1=2, info@example.com, ＜wide＞</p>",
@@ -76,6 +76,70 @@
     "empty coloured span": {
       "input": "<p>x<span style=\"color: #e03131;\"></span>y</p>",
       "html": "<p>xy</p>"
+    },
+    "bold list item around strong": {
+      "input": "<ul><li style=\"font-weight: bold;\"><strong>rt</strong></li></ul>",
+      "html": "<ul><li><p><strong>rt</strong></p></li></ul>"
+    },
+    "bold list item": {
+      "input": "<ul><li style=\"font-weight: bold;\">Bold item</li></ul>",
+      "html": "<ul><li><p><strong>Bold item</strong></p></li></ul>"
+    },
+    "table cells without paragraphs": {
+      "input": "<table style=\"border-collapse: collapse; width: 100%;\" border=\"1\">\n<tbody>\n<tr>\n<td style=\"width: 50%;\">A</td>\n<td style=\"width: 50%;\">B</td>\n</tr>\n</tbody>\n</table>",
+      "html": "<table><tbody><tr><td><p>A</p></td><td><p>B</p></td></tr></tbody></table>"
+    },
+    "link with noopener": {
+      "input": "<p><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener\">x</a></p>",
+      "html": "<p><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">x</a></p>"
+    },
+    "link without target": {
+      "input": "<p><a rel=\"nofollow\" href=\"https://example.com\">x</a></p>",
+      "html": "<p><a href=\"https://example.com\">x</a></p>"
+    },
+    "plain text": {
+      "input": "Plain text without a paragraph",
+      "html": "<p>Plain text without a paragraph</p>"
+    },
+    "divs": {
+      "input": "<div>Div text</div><div>Second <strong>div</strong></div>",
+      "html": "<p>Div text</p><p>Second <strong>div</strong></p>"
+    },
+    "div around blocks": {
+      "input": "<div><p>a</p>loose<ul><li>b</li></ul></div>",
+      "html": "<p>a</p><p>loose</p><ul><li><p>b</p></li></ul>"
+    },
+    "blockquote without paragraph": {
+      "input": "<blockquote>quoted</blockquote>",
+      "html": "<blockquote><p>quoted</p></blockquote>"
+    },
+    "h5 and h6": {
+      "input": "<h5>five</h5><h6 style=\"text-align: center\">six</h6>",
+      "html": "<h4>five</h4><h4 class=\"wysio-align-center\">six</h4>"
+    },
+    "centered div": {
+      "input": "<div style=\"text-align: center;\">c</div>",
+      "html": "<p>c</p>"
+    },
+    "bold paragraph with break": {
+      "input": "<p style=\"font-weight: bold\">a<br>b</p>",
+      "html": "<p><strong>a<br>b</strong></p>"
+    },
+    "nested strong": {
+      "input": "<p><strong>a <b>b</b></strong></p>",
+      "html": "<p><strong>a b</strong></p>"
+    },
+    "inline code spaces": {
+      "input": "<p><code>if  (a)   b</code></p>",
+      "html": "<p><code>if  (a)   b</code></p>"
+    },
+    "underline and strike": {
+      "input": "<p><span style=\"text-decoration: underline line-through;\">both</span></p>",
+      "html": "<p><u><s>both</s></u></p>"
+    },
+    "whitespace between blocks": {
+      "input": "<p>a</p>\n\n<p>b</p>\n<ul>\n  <li>c</li>\n</ul>",
+      "html": "<p>a</p><p>b</p><ul><li><p>c</p></li></ul>"
     }
   }
 }

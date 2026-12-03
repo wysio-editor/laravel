@@ -19,6 +19,9 @@ use Masterminds\HTML5;
  * - `color` and `background-color` with an exact palette value become the palette's
  *   `wysio-color-*` span / `wysio-highlight-*` mark. Other colours are dropped.
  *
+ * - `h5` / `h6` become `h4`, and block wrappers (`div`, `section`, …) that hold only
+ *   inline content become paragraphs, unless the sanitiser allows them.
+ *
  * Input without styles or those tags (such as the editor's own output) is returned as is.
  */
 final class InlineStyles
@@ -27,7 +30,17 @@ final class InlineStyles
     private const INLINE = [
         'a', 'abbr', 'b', 'big', 'cite', 'code', 'del', 'dfn', 'em', 'font', 'i', 'ins', 'kbd',
         'mark', 'q', 's', 'samp', 'small', 'span', 'strike', 'strong', 'sub', 'sup', 'time', 'tt',
-        'u', 'var', 'label', 'acronym', 'bdi', 'bdo', 'data',
+        'u', 'var', 'label', 'acronym', 'bdi', 'bdo', 'data', 'br', 'img', 'wbr',
+    ];
+
+    /**
+     * Block wrappers from other editors and pages. Like the editor, one that holds only
+     * inline content becomes a paragraph (so `<div>a</div><div>b</div>` stays two
+     * paragraphs); others are unwrapped by the sanitiser.
+     */
+    private const WRAPPERS = [
+        'div', 'section', 'article', 'header', 'footer', 'main', 'aside', 'address', 'figure',
+        'figcaption', 'center', 'dd', 'dt', 'details', 'summary', 'fieldset', 'hgroup', 'pre',
     ];
 
     /** Elements that are replaced by the marks they stand for. */
@@ -42,13 +55,19 @@ final class InlineStyles
      * @param  array<string, string>  $textColors  hex (#aabbcc) => palette name
      * @param  array<string, string>  $highlightColors  hex => palette name
      */
+    /** @var list<string> */
+    private array $allowed = [];
+
     public function __construct(private readonly array $textColors = [], private readonly array $highlightColors = []) {}
 
-    public function convert(string $html): string
+    /** @param  list<string>  $allowed  Elements the sanitiser allows: those are left as they are. */
+    public function convert(string $html, array $allowed = []): string
     {
-        if (! preg_match('/\b(?:style|align)\s*=|<(?:b|i|del|strike)\b/i', $html)) {
+        $wrappers = implode('|', [...self::WRAPPERS, 'h5', 'h6']);
+        if (! preg_match('/\b(?:style|align)\s*=|<(?:b|i|del|strike|'.$wrappers.')\b/i', $html)) {
             return $html;
         }
+        $this->allowed = $allowed;
 
         $html5 = new HTML5(['disable_html_ns' => true]);
         $fragment = $html5->loadHTMLFragment($html);
@@ -66,6 +85,7 @@ final class InlineStyles
 
     private function convertElement(DOMElement $element): void
     {
+        $element = $this->asEditorBlock($element);
         $tag = strtolower($element->tagName);
         $style = self::parseStyle($element->getAttribute('style'));
 
@@ -87,6 +107,55 @@ final class InlineStyles
         } elseif ($marks !== []) {
             $this->wrapContent($element, $marks);
         }
+    }
+
+    /** h5/h6 become h4, and a wrapper with only inline content a paragraph, as in the editor. */
+    private function asEditorBlock(DOMElement $element): DOMElement
+    {
+        $tag = strtolower($element->tagName);
+        if (in_array($tag, $this->allowed, true)) {
+            return $element;
+        }
+
+        $target = match (true) {
+            in_array($tag, ['h5', 'h6'], true) => 'h4',
+            in_array($tag, self::WRAPPERS, true) && $this->onlyInline($element) => 'p',
+            default => null,
+        };
+        if ($target === null || ! in_array($target, $this->allowed, true)) {
+            return $element;
+        }
+
+        $replacement = $element->ownerDocument->createElement($target);
+        // Formatting styles carry over; alignment only from h5/h6 (the editor doesn't
+        // read it from wrappers).
+        $style = $element->getAttribute('style');
+        if ($target === 'p') {
+            $style = preg_replace('/(^|;)\s*text-align\s*:[^;]*/i', '$1', $style);
+        } elseif ($element->hasAttribute('align')) {
+            $replacement->setAttribute('align', $element->getAttribute('align'));
+        }
+        if (trim($style, ' ;') !== '') {
+            $replacement->setAttribute('style', $style);
+        }
+        $this->moveChildren($element, $replacement);
+        $element->parentNode->replaceChild($replacement, $element);
+
+        return $replacement;
+    }
+
+    private function onlyInline(DOMElement $element): bool
+    {
+        if (trim($element->textContent) === '' && $element->getElementsByTagName('img')->length === 0) {
+            return false;
+        }
+        foreach ($element->childNodes as $child) {
+            if ($child instanceof DOMElement && ! in_array(strtolower($child->tagName), self::INLINE, true)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**

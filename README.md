@@ -232,7 +232,27 @@ Before that, inline formatting from other editors (TinyMCE, Word, Google Docs) i
 | `text-decoration: line-through`, `<del>`, `<strike>` | `<s>` |
 | `color` / `background-color` with the exact value of a palette colour (hex or `rgb()`) | `<span class="wysio-color-…">` / `<mark class="wysio-highlight-…">` |
 
-Other colours and properties are dropped, as in the editor. The output is written the way the editor's `getHTML()` writes it (`'`, `"` and `` ` `` as plain characters, `<br>`, `alt=""`, no bare `<span>`), so sanitising the editor's own output changes nothing. Nested inline styles keep their formatting but can nest in a different order than the editor would write them.
+Other colours and properties are dropped, as in the editor. `h5`/`h6` become `h4`, and wrappers such as `div` or `section` that hold only inline content become paragraphs.
+
+The output has the editor's structure and is written the way the editor's `getHTML()` writes it, so sanitising the editor's own output changes nothing, and a record opened and saved in the editor without changes stays the same:
+
+- inline content at the top level and in `li`, `td`, `th` and `blockquote` is wrapped in `<p>`, and whitespace between blocks is removed;
+- a mark inside the same mark (`<strong>` in `<strong>`), bare `<span>`s and empty formatting are removed;
+- links with `target="_blank"` get `rel="noopener noreferrer"`, and other links get no `rel`;
+- `'`, `"` and `` ` `` are written as plain characters, with `<br>` and `alt=""`.
+
+Two differences remain. Nested inline styles keep their formatting but can nest in a different order than the editor would write them. Runs of spaces in text outside code are kept; the editor collapses them, which looks the same on screen.
+
+To keep an element out, for example images when the editor runs with `removePlugins: ['image']`, remove it on the server too, so a crafted request can't store what the editor would never produce:
+
+```php
+// config/wysio.php
+'sanitizer' => [
+    'remove_elements' => ['img'],
+],
+```
+
+`remove_elements` applies on top of the default allow-list, so this is all the config file needs. Without an `elements` key, the sanitiser uses the editor's schema (`HtmlSanitizer::DEFAULT_ELEMENTS`).
 
 For one-off changes, use the fluent API. Each call returns a copy, so the configured sanitiser stays unchanged:
 
@@ -336,7 +356,8 @@ Wysio::paletteCss(); // .wysio-color-brand { color: #00aa77; } …
 | `defaults` | toolbar `default`, format `html` | Default editor options for the component. A `null` locale follows the app locale. |
 | `toolbars` | `default`, `minimal`, `full` | Toolbar presets. `default` is `null`, meaning the editor's built-in toolbar. |
 | `palettes` | the editor's colours | Text and highlight palettes. See [Colour palettes](#colour-palettes). |
-| `sanitizer.elements` | the editor schema | Allowed elements and their attributes. |
+| `sanitizer.elements` | `HtmlSanitizer::DEFAULT_ELEMENTS` (the editor's schema) | Allowed elements and their attributes. |
+| `sanitizer.remove_elements` | `[]` | Elements to remove from `elements`, e.g. `['img']`. |
 | `sanitizer.link_schemes` | `http`, `https`, `mailto`, `tel` | Allowed URL schemes in links. Relative links are always allowed. |
 | `sanitizer.image_hosts` | `[]` (any) | Hosts allowed for image sources. Relative URLs are always allowed. |
 | `sanitizer.allow_data_images` | `false` | Allow base64 raster images (`data:image/png;base64,…`). |
