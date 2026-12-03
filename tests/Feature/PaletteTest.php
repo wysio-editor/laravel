@@ -49,7 +49,37 @@ it('feeds the sanitiser', function () {
 it('writes CSS like the editor\'s paletteCSS()', function () {
     config(['wysio.palettes.text' => ['brand' => '#0a7'], 'wysio.palettes.highlight' => ['sun' => '#FFF3BF']]);
 
-    expect(Wysio::paletteCss())->toBe(".wysio-color-brand { color: #00aa77; }\n.wysio-highlight-sun { background-color: #fff3bf; }");
+    expect(Wysio::paletteCss())->toBe(".wysio-color-brand { color: #00aa77; }\n.wysio-highlight-sun { background-color: #fff3bf; --wysio-highlight-fg: #1f2328; }");
+});
+
+// Same input and output as the editor's unit test for paletteCSS() with a dark value.
+it('writes dark-theme rules for colours with a dark value', function () {
+    expect(Palette::make('text', ['brand' => ['value' => '#123', 'dark' => '#9CF']])->css())->toBe(implode("\n", [
+        '.wysio-color-brand { color: #112233; }',
+        "[data-theme='dark'] .wysio-color-brand { color: #99ccff; }",
+        "@media (prefers-color-scheme: dark) { [data-theme='auto'] .wysio-color-brand { color: #99ccff; } }",
+    ]))
+        ->and(Palette::make('text', ['brand' => ['value' => '#123', 'dark' => '#9cf']])->toEditorOption())
+        ->toBe([['name' => 'brand', 'value' => '#112233', 'dark' => '#99ccff']]);
+});
+
+it('keeps the built-in dark values for built-in text colours', function () {
+    config(['wysio.palettes.text' => ['red' => '#e03131', 'brand' => '#0a7', 'blue' => '#000000']]);
+
+    expect(Wysio::palette('text')->colors)->toBe([
+        ['name' => 'red', 'value' => '#e03131', 'dark' => '#ff6b6b'],
+        ['name' => 'brand', 'value' => '#00aa77'],
+        ['name' => 'blue', 'value' => '#000000'],
+    ])
+        ->and(Palette::make('text', null)->colors[0])->toBe(['name' => 'gray', 'value' => '#868e96', 'dark' => '#adb5bd']);
+});
+
+it('picks a readable text colour for highlights', function () {
+    expect(Palette::highlightTextColor('#1c3d5a'))->toBe('#ffffff');
+
+    foreach (Palette::DEFAULTS['highlight'] as $value) {
+        expect(Palette::highlightTextColor($value))->toBe('#1f2328');
+    }
 });
 
 it('rejects invalid colours', function (array $colors) {
@@ -61,6 +91,7 @@ it('rejects invalid colours', function (array $colors) {
     'bad name' => [['Brand Colour' => '#000']],
     'numeric key' => [['#000']],
     'missing value' => [['brand' => ['label' => 'Brand']]],
+    'invalid dark value' => [['brand' => ['value' => '#000', 'dark' => 'white']]],
 ]);
 
 it('rejects unknown palette kinds', function () {
