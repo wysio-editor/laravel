@@ -44,6 +44,36 @@ class HtmlSanitizer
         'form', 'fieldset', 'legend', 'picture', 'bdi', 'bdo', 'data', 'wbr',
     ];
 
+    /** The editor's schema: allowed elements and their attributes (config('wysio.sanitizer.elements')). */
+    public const DEFAULT_ELEMENTS = [
+        'p' => ['class'],
+        'h1' => ['class'],
+        'h2' => ['class'],
+        'h3' => ['class'],
+        'h4' => ['class'],
+        'strong' => [],
+        'em' => [],
+        'u' => [],
+        's' => [],
+        'code' => [],
+        'span' => ['class'],
+        'mark' => ['class'],
+        'a' => ['href', 'target', 'rel'],
+        'ul' => [],
+        'ol' => ['start'],
+        'li' => [],
+        'blockquote' => [],
+        'br' => [],
+        'hr' => [],
+        'img' => ['src', 'alt', 'title', 'width', 'height', 'class'],
+        'table' => [],
+        'thead' => [],
+        'tbody' => [],
+        'tr' => [],
+        'th' => ['colspan', 'rowspan'],
+        'td' => ['colspan', 'rowspan'],
+    ];
+
     /** Elements that carry the editor's alignment classes. */
     public const ALIGNABLE_ELEMENTS = ['p', 'h1', 'h2', 'h3', 'h4'];
 
@@ -77,7 +107,8 @@ class HtmlSanitizer
     private ?SymfonySanitizer $sanitizer = null;
 
     /**
-     * @param  array<string, mixed>  $config  The shape of config('wysio.sanitizer'), plus
+     * @param  array<string, mixed>  $config  The shape of config('wysio.sanitizer'), where a
+     *                                        missing `elements` means DEFAULT_ELEMENTS, plus
      *                                        `text_colors` / `highlight_colors`: palette
      *                                        names, or name => hex to also convert inline
      *                                        `color` / `background-color` with those values.
@@ -85,8 +116,11 @@ class HtmlSanitizer
     public function __construct(array $config = [])
     {
         $this->elements = [];
-        foreach ($config['elements'] ?? [] as $element => $attributes) {
+        foreach ($config['elements'] ?? self::DEFAULT_ELEMENTS as $element => $attributes) {
             $this->elements[self::allowable($element)] = array_values(array_map(strtolower(...), $attributes));
+        }
+        foreach ($config['remove_elements'] ?? [] as $element) {
+            unset($this->elements[strtolower($element)]);
         }
         $this->linkSchemes = array_values($config['link_schemes'] ?? ['http', 'https', 'mailto', 'tel']);
         $this->imageHosts = array_values($config['image_hosts'] ?? []);
@@ -111,7 +145,7 @@ class HtmlSanitizer
      */
     public function sanitize(string $html): string
     {
-        $html = $this->sanitizer()->sanitize($this->inlineStyles->convert($html));
+        $html = $this->sanitizer()->sanitize($this->inlineStyles->convert($html, array_keys($this->elements)));
 
         // An image whose src was rejected would remain as an empty <img />. The
         // sanitiser's output is well-formed with double-quoted, escaped attribute

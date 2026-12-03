@@ -116,21 +116,22 @@ describe('attributes', function () {
     it('keeps only editor classes on each element', function () {
         expect(Wysio::sanitize('<p class="wysio-align-center btn admin">x</p>'))->toBe('<p class="wysio-align-center">x</p>')
             ->and(Wysio::sanitize('<p class="wysio-color-red">x</p>'))->toBe('<p>x</p>')
-            ->and(Wysio::sanitize('<span class="wysio-color-chartreuse">x</span>'))->toBe('x');
+            ->and(Wysio::sanitize('<span class="wysio-color-chartreuse">x</span>'))->toBe('<p>x</p>');
     });
 
     it('validates numeric attributes', function (string $input, string $expected) {
         expect(Wysio::sanitize($input))->toBe($expected);
     })->with([
-        ['<ol start="-1"><li>a</li></ol>', '<ol><li>a</li></ol>'],
-        ['<ol start="2x"><li>a</li></ol>', '<ol><li>a</li></ol>'],
+        ['<ol start="-1"><li>a</li></ol>', '<ol><li><p>a</p></li></ol>'],
+        ['<ol start="2x"><li>a</li></ol>', '<ol><li><p>a</p></li></ol>'],
         ['<table><tbody><tr><td colspan="99999"><p>a</p></td></tr></tbody></table>', '<table><tbody><tr><td><p>a</p></td></tr></tbody></table>'],
         ['<p><img src="/a.png" width="0" height=" 40 "></p>', '<p><img src="/a.png" height="40"></p>'],
     ]);
 
-    it('only allows target="_blank" and safe rel values', function () {
-        expect(Wysio::sanitize('<a href="/a" target="_top" rel="opener noopener">x</a>'))->toBe('<a href="/a" rel="noopener">x</a>')
-            ->and(Wysio::sanitize('<a href="/a" target="_BLANK" rel="nofollow ugc">x</a>'))->toBe('<a href="/a" target="_blank" rel="nofollow ugc">x</a>');
+    it('only allows target="_blank", with rel following the target as in the editor', function () {
+        expect(Wysio::sanitize('<p><a href="/a" target="_top" rel="opener noopener">x</a></p>'))->toBe('<p><a href="/a">x</a></p>')
+            ->and(Wysio::sanitize('<p><a rel="nofollow ugc" target="_BLANK" href="/a">x</a></p>'))->toBe('<p><a href="/a" target="_blank" rel="noopener noreferrer">x</a></p>')
+            ->and(Wysio::sanitize('<p><a href="/a" target="_blank">x</a></p>'))->toBe('<p><a href="/a" target="_blank" rel="noopener noreferrer">x</a></p>');
     });
 
     it('drops attributes that are not allowed', function () {
@@ -146,14 +147,14 @@ describe('configuration', function () {
     it('restricts link schemes', function () {
         config(['wysio.sanitizer.link_schemes' => ['https']]);
 
-        expect(Wysio::sanitize('<a href="http://a.test">x</a><a href="mailto:a@b.test">y</a>'))->toBe('<a>x</a><a>y</a>');
+        expect(Wysio::sanitize('<a href="http://a.test">x</a><a href="mailto:a@b.test">y</a>'))->toBe('<p><a>x</a><a>y</a></p>');
     });
 
     it('restricts image hosts', function () {
         config(['wysio.sanitizer.image_hosts' => ['cdn.example.com']]);
 
         expect(Wysio::sanitize('<img src="https://cdn.example.com/a.png"><img src="https://evil.test/b.png"><img src="/c.png">'))
-            ->toBe('<img src="https://cdn.example.com/a.png"><img src="/c.png">');
+            ->toBe('<p><img src="https://cdn.example.com/a.png"><img src="/c.png"></p>');
     });
 
     it('rejects data images by default', function () {
@@ -163,7 +164,7 @@ describe('configuration', function () {
     it('allows base64 raster data images when enabled', function () {
         config(['wysio.sanitizer.allow_data_images' => true]);
 
-        expect(html(Wysio::sanitize('<img src="data:image/png;base64,iVBORw0KGgo=">')))->toBe('<img src="data:image/png;base64,iVBORw0KGgo=">')
+        expect(html(Wysio::sanitize('<img src="data:image/png;base64,iVBORw0KGgo=">')))->toBe('<p><img src="data:image/png;base64,iVBORw0KGgo="></p>')
             ->and(Wysio::sanitize('<img src="data:image/svg+xml;base64,PHN2Zz4=">'))->toBe('')
             ->and(Wysio::sanitize('<img src="data:text/html,<script>alert(1)</script>">'))->toBe('');
     });
@@ -172,7 +173,7 @@ describe('configuration', function () {
         config(['wysio.palettes.text' => ['brand' => '#0a7']]);
 
         expect(Wysio::sanitize('<span class="wysio-color-brand">a</span><span class="wysio-color-red">b</span>'))
-            ->toBe('<span class="wysio-color-brand">a</span>b');
+            ->toBe('<p><span class="wysio-color-brand">a</span>b</p>');
     });
 
     it('can remove an element via config', function () {
@@ -181,6 +182,23 @@ describe('configuration', function () {
         config(['wysio.sanitizer.elements' => $elements]);
 
         expect(Wysio::sanitize('<p>a<img src="/a.png">b</p>'))->toBe('<p>ab</p>');
+    });
+
+    it('removes elements with remove_elements, keeping the rest of the allow-list', function () {
+        config(['wysio.sanitizer.remove_elements' => ['img', 'BLOCKQUOTE']]);
+
+        expect(Wysio::sanitize('<p>a<img src="https://tracker.example/pixel.png">b</p><blockquote><p>q</p></blockquote><ul><li><p>c</p></li></ul>'))
+            ->toBe('<p>ab</p><p>q</p><ul><li><p>c</p></li></ul>');
+    });
+
+    it('uses the default allow-list when a partial config has no elements', function () {
+        // An app's config/wysio.php with only `'sanitizer' => ['remove_elements' => ['img']]`
+        // replaces the whole sanitizer key: Laravel merges package config one level deep.
+        config(['wysio.sanitizer' => ['remove_elements' => ['img']]]);
+
+        expect(Wysio::sanitize('<h2>t</h2><p><a href="https://example.com">l</a><img src="/a.png"></p>'))
+            ->toBe('<h2>t</h2><p><a href="https://example.com">l</a></p>')
+            ->and(Wysio::sanitizer()->getAllowedElements())->toBe(array_diff_key(HtmlSanitizer::DEFAULT_ELEMENTS, ['img' => 1]));
     });
 
     it('raises the input limit above Symfony\'s default', function () {
@@ -208,8 +226,8 @@ describe('fluent overrides', function () {
         $base = new HtmlSanitizer(config('wysio.sanitizer'));
         $withoutLinks = $base->removeElement('a');
 
-        expect($base->sanitize('<a href="/x">x</a>'))->toBe('<a href="/x">x</a>')
-            ->and($withoutLinks->sanitize('<a href="/x">x</a>'))->toBe('x');
+        expect($base->sanitize('<a href="/x">x</a>'))->toBe('<p><a href="/x">x</a></p>')
+            ->and($withoutLinks->sanitize('<a href="/x">x</a>'))->toBe('<p>x</p>');
     });
 
     it('refuses to allow scripting elements', function (string $element) {
@@ -229,7 +247,7 @@ describe('fluent overrides', function () {
             ->allowDataImages();
 
         expect(html($sanitizer->sanitize('<a href="http://a.test">x</a><img src="https://other.test/a.png"><img src="data:image/gif;base64,R0lGOD==">')))
-            ->toBe('<a>x</a><img src="data:image/gif;base64,R0lGOD==">');
+            ->toBe('<p><a>x</a><img src="data:image/gif;base64,R0lGOD=="></p>');
     });
 });
 
@@ -246,10 +264,10 @@ describe('inline styles from other editors', function () {
     it('converts', function (string $input, string $expected) {
         expect(Wysio::sanitize($input))->toBe($expected);
     })->with([
-        'bold list item' => ['<ul><li style="font-weight: bold;">x</li></ul>', '<ul><li><strong>x</strong></li></ul>'],
+        'bold list item' => ['<ul><li style="font-weight: bold;">x</li></ul>', '<ul><li><p><strong>x</strong></p></li></ul>'],
         'bold cell, around a paragraph' => [
             "<table style=\"font-weight: bold\">\n<tbody>\n<tr>\n<td><p>a</p></td>\n</tr>\n</tbody>\n</table>",
-            "<table>\n<tbody>\n<tr>\n<td><p><strong>a</strong></p></td>\n</tr>\n</tbody>\n</table>",
+            '<table><tbody><tr><td><p><strong>a</strong></p></td></tr></tbody></table>',
         ],
         'underline and strike in one declaration' => ['<p><span style="text-decoration: underline line-through">x</span></p>', '<p><u><s>x</s></u></p>'],
         'nested styled spans (same formatting, other nesting than the editor)' => [

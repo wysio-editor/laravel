@@ -33,7 +33,7 @@ final class MarkdownRenderer
     /**
      * The editor has no code block: like its Markdown parser, a fenced or indented code
      * block becomes a paragraph with one inline code per line, separated by line breaks
-     * (runs of spaces and tabs collapse to one space, as in the editor).
+     * (spaces and tabs kept as written, as in the editor).
      *
      * @param  array{0: string, 1: string}  $match
      */
@@ -42,7 +42,7 @@ final class MarkdownRenderer
         $lines = explode("\n", preg_replace('/\n$/', '', $match[1]));
 
         return '<p>'.implode('<br>', array_map(
-            fn (string $line) => $line === '' ? '' : '<code>'.preg_replace('/[ \t]+/', ' ', $line).'</code>',
+            fn (string $line) => $line === '' ? '' : '<code>'.$line.'</code>',
             $lines,
         )).'</p>';
     }

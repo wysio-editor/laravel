@@ -1,5 +1,7 @@
 <?php
 
+use Wysio\Laravel\Sanitizer\HtmlSanitizer;
+
 return [
 
     /*
@@ -129,37 +131,18 @@ return [
 
     'sanitizer' => [
 
-        // Allowed elements and their allowed attributes. `class` is further limited
-        // to the editor's own classes: wysio-align-* (p, h1-h4), wysio-image-* (img),
-        // and wysio-color-* (span) / wysio-highlight-* (mark) for the `palettes` above.
-        'elements' => [
-            'p' => ['class'],
-            'h1' => ['class'],
-            'h2' => ['class'],
-            'h3' => ['class'],
-            'h4' => ['class'],
-            'strong' => [],
-            'em' => [],
-            'u' => [],
-            's' => [],
-            'code' => [],
-            'span' => ['class'],
-            'mark' => ['class'],
-            'a' => ['href', 'target', 'rel'],
-            'ul' => [],
-            'ol' => ['start'],
-            'li' => [],
-            'blockquote' => [],
-            'br' => [],
-            'hr' => [],
-            'img' => ['src', 'alt', 'title', 'width', 'height', 'class'],
-            'table' => [],
-            'thead' => [],
-            'tbody' => [],
-            'tr' => [],
-            'th' => ['colspan', 'rowspan'],
-            'td' => ['colspan', 'rowspan'],
-        ],
+        // Allowed elements and their allowed attributes. The default is the editor's
+        // schema (HtmlSanitizer::DEFAULT_ELEMENTS), so a published config follows
+        // future versions. `class` is further limited to the editor's own classes:
+        // wysio-align-* (p, h1-h4), wysio-image-* (img), and wysio-color-* (span) /
+        // wysio-highlight-* (mark) for the `palettes` above. To add an element:
+        // [...HtmlSanitizer::DEFAULT_ELEMENTS, 'sup' => []].
+        'elements' => HtmlSanitizer::DEFAULT_ELEMENTS,
+
+        // Elements to remove from `elements`, e.g. ['img'] when the editor runs with
+        // removePlugins: ['image'], so the server stores nothing the editor can't make.
+        // Their content is kept, except for img (which has none).
+        'remove_elements' => [],
 
         // URL schemes allowed in links. Relative links are allowed too.
         'link_schemes' => ['http', 'https', 'mailto', 'tel'],
