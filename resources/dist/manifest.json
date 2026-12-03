@@ -1,11 +1,11 @@
 {
     "package": "wysio",
-    "version": "0.2.0-alpha.4",
-    "integrity": "sha512-aWFaY+I92420Kq+RBbm1H81yKQBBaN0iRv3hsFJjbOhKo3V4QDrcW/6xN5UoWJ5x2fvZN3HeZviX3vCwAG+SKA==",
+    "version": "0.2.0-alpha.5",
+    "integrity": "sha512-R/pl2jk5yGzcQPaAJwpOjKMNnigbC1Fj6S8M/WFIXf4abq3tQm8D3Mrg/ozx6SzVcRMsUZRvt0zCWKehpQqDFg==",
     "files": {
-        "wysio.iife.js": "sha384-6OKgtwD5K+XAnSbm2cawDuIE5Ri4gZNoodqI1aD1JRbNq0W/gh0b+JpCt05yBJPz",
-        "wysio.full.iife.js": "sha384-wtYB6HiJ/anRF88cU2ibpFDa2/o8FzbhL4Wgoq86ntJeSEVy+dREgDb1a5odeu1g",
-        "style.css": "sha384-HwWOvB092KjIThtLK/vMTPzFLqhrZ22GBAybfVtEsq+CjC+cqN1mdrW52sDU4Py+",
-        "prose.css": "sha384-1jl4ZXv5aXSQGMx2cfd4GHv3/5/OJVydzSpJAVk7XrJ0ln/mPskDaFrt6ow+EO1N"
+        "wysio.iife.js": "sha384-jUl7HJ2jnzt0tvgvNSocUzlJtkmdTISu5nuFW8248GVTNfzGru9Mkaov+D74szBL",
+        "wysio.full.iife.js": "sha384-ZtaoL/GUfzaRrnh7fJ/FKov1+fFBIqrj3Sk8BFx3bylzckqxkALrLjHNt5sUnlzi",
+        "style.css": "sha384-EaxUCgOFE6Lc1L/ZDWqt0br46xn9815JePmzPxDjoIb6J1zuCO/qt951k24U4RoA",
+        "prose.css": "sha384-+76jU1qrcTD5B1EFqmiKlXKB3LRW6WUzQe1WdjKd29XOb9r4HbqLoks/6RsEgsMB"
     }
 }
