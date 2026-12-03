@@ -4,6 +4,37 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.5] - 2026-12-03
+
+For use next to `wysio@0.2.0-alpha.5` and `@wysio/vue@0.1.0-alpha.2`.
+
+### Changed
+
+- `Wysio::sanitize()` (and so the cast, the validation rule and the renderers) converts inline formatting from other editors the way the editor does:
+  - `text-align` and `align` become alignment classes;
+  - `font-weight`, `font-style`, `text-decoration`, `<b>`, `<i>`, `<del>` and `<strike>` become `<strong>`, `<em>`, `<u>` and `<s>`;
+  - `color` and `background-color` with an exact palette value become the palette's classes.
+
+  Before, older TinyMCE content lost its alignment, its colours and any bold set through `style`.
+- `Wysio::sanitize()` writes its output the way the editor's `getHTML()` does:
+  - `'`, `"`, `` ` ``, `+`, `=` and `@` are no longer numeric entities;
+  - non-breaking spaces become `&nbsp;`;
+  - void elements end in `>`, and empty attributes are written as `=""`;
+  - bare `<span>`s are unwrapped, and empty inline formatting is removed.
+
+  Sanitising the editor's own output now changes nothing, byte for byte.
+- The editor's browser build is only republished under `laravel-assets` (the default `composer update` hook) once the app has published it with `--tag=wysio-assets`. Vue / Inertia apps no longer get `public/vendor/wysio` on `composer require` or `update`; apps that already have that folder from an earlier install can delete it.
+- `Wysio::paletteCss()` restores the light colour values under a nested `data-theme="light"`, like the editor's `paletteCSS()`.
+- Bundled editor build updated to `wysio@0.2.0-alpha.5`:
+  - a nested `data-theme="light"` keeps the light colours;
+  - new `id`, `ariaLabelledby` and `minHeight` options;
+  - `--wysio-min-height` can be set on an ancestor.
+
+### Fixed
+
+- `Wysio::renderMarkdown()` renders fenced and indented code as the editor does: a paragraph with one inline code per line, separated by `<br>`. Before, it wrote a bare `<code>` outside any block, and the line breaks were lost.
+- Dutch validation messages follow Laravel's Dutch word order: "Het veld :attribute …".
+
 ## [0.1.0-alpha.4] - 2026-12-03
 
 For use next to `wysio@0.2.0-alpha.4` and `@wysio/vue@0.1.0-alpha.1`.
@@ -78,7 +109,8 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.4...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.5...HEAD
+[0.1.0-alpha.5]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.4...v0.1.0-alpha.5
 [0.1.0-alpha.4]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.3...v0.1.0-alpha.4
 [0.1.0-alpha.3]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.2...v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
