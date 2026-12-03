@@ -221,6 +221,19 @@ The allow-list (`sanitizer` in the config) mirrors the editor's schema:
 - Links are limited to the configured schemes, and images to `http`, `https` and relative URLs (optionally only from given hosts). Base64 images need `allow_data_images`. An image without a valid `src` is removed.
 - Event handlers, `style`, `id` and other attributes are removed.
 
+Before that, inline formatting from other editors (TinyMCE, Word, Google Docs) is converted the way the editor converts it when it opens the same HTML:
+
+| Input | Output |
+| --- | --- |
+| `text-align: center\|right\|justify` (or `align="…"`) on `p`, `h1`–`h4` | `class="wysio-align-…"` |
+| `font-weight: bold` (or 600–900), `<b>` | `<strong>` |
+| `font-style: italic`, `<i>` | `<em>` |
+| `text-decoration: underline` | `<u>` |
+| `text-decoration: line-through`, `<del>`, `<strike>` | `<s>` |
+| `color` / `background-color` with the exact value of a palette colour (hex or `rgb()`) | `<span class="wysio-color-…">` / `<mark class="wysio-highlight-…">` |
+
+Other colours and properties are dropped, as in the editor. The output is written the way the editor's `getHTML()` writes it (`'`, `"` and `` ` `` as plain characters, `<br>`, `alt=""`, no bare `<span>`), so sanitising the editor's own output changes nothing. Nested inline styles keep their formatting but can nest in a different order than the editor would write them.
+
 For one-off changes, use the fluent API. Each call returns a copy, so the configured sanitiser stays unchanged:
 
 ```php
@@ -268,7 +281,7 @@ protected function casts(): array
 
 The cast sanitises when you set the attribute (`$post->body = …`, `fill()`, `create()`), so only sanitised HTML reaches the database. Reading returns the stored value unchanged.
 
-Content stored before you added the cast, for example from TinyMCE, is only sanitised when it's saved again. Re-save those records once, or render them with `{!! Wysio::sanitize($post->body) !!}`.
+Content stored before you added the cast, for example from TinyMCE, is only sanitised when it's saved again. Re-save those records once, or render them with `{!! Wysio::sanitize($post->body) !!}`. TinyMCE's inline alignment, bold/italic/underline/strike styles and palette colours are converted to the editor's markup (see [Sanitising](#sanitising)).
 
 ## Rendering
 

@@ -1,0 +1,81 @@
+{
+  "generatedWith": "wysio@0.2.0-alpha.4 getHTML()",
+  "fixtures": {
+    "punctuation": {
+      "input": "<p>auto's and \"quotes\", a `b` & c, 1+1=2, info@example.com, ＜wide＞</p>",
+      "html": "<p>auto's and \"quotes\", a `b` &amp; c, 1+1=2, info@example.com, ＜wide＞</p>"
+    },
+    "nbsp": {
+      "input": "<p>a&nbsp;b&nbsp; c</p>",
+      "html": "<p>a&nbsp;b&nbsp; c</p>"
+    },
+    "mailto": {
+      "input": "<p><a href=\"mailto:info@example.com?subject=a+b\">mail</a></p>",
+      "html": "<p><a href=\"mailto:info@example.com?subject=a+b\">mail</a></p>"
+    },
+    "tinymce align": {
+      "input": "<p style=\"text-align: center;\">c</p><p style=\"text-align: right;\">r</p><p style=\"text-align: justify;\">j</p><p style=\"text-align: left;\">l</p><h2 style=\"text-align: center;\">h</h2>",
+      "html": "<p class=\"wysio-align-center\">c</p><p class=\"wysio-align-right\">r</p><p class=\"wysio-align-justify\">j</p><p>l</p><h2 class=\"wysio-align-center\">h</h2>"
+    },
+    "legacy align attribute": {
+      "input": "<p align=\"right\">r</p>",
+      "html": "<p class=\"wysio-align-right\">r</p>"
+    },
+    "align with existing class": {
+      "input": "<p class=\"intro\" style=\"text-align: center;\">c</p>",
+      "html": "<p class=\"wysio-align-center\">c</p>"
+    },
+    "palette text colour": {
+      "input": "<p><span style=\"color: #e03131;\">red</span> text</p>",
+      "html": "<p><span class=\"wysio-color-red\">red</span> text</p>"
+    },
+    "palette text colour rgb": {
+      "input": "<p><span style=\"color: rgb(224, 49, 49);\">red</span></p>",
+      "html": "<p><span class=\"wysio-color-red\">red</span></p>"
+    },
+    "other text colour": {
+      "input": "<p><span style=\"color: #123456;\">other</span></p>",
+      "html": "<p>other</p>"
+    },
+    "palette highlight": {
+      "input": "<p><span style=\"background-color: #ffec99;\">hl</span></p>",
+      "html": "<p><mark class=\"wysio-highlight-yellow\">hl</mark></p>"
+    },
+    "font styles": {
+      "input": "<p><span style=\"font-weight: bold;\">b</span> <span style=\"font-weight: 700;\">b7</span> <span style=\"font-style: italic;\">i</span> <span style=\"text-decoration: underline;\">u</span> <span style=\"text-decoration: line-through;\">s</span></p>",
+      "html": "<p><strong>b</strong> <strong>b7</strong> <em>i</em> <u>u</u> <s>s</s></p>"
+    },
+    "legacy tags": {
+      "input": "<p><b>b</b> <i>i</i> <del>d</del> <strike>s</strike></p>",
+      "html": "<p><strong>b</strong> <em>i</em> <s>d</s> <s>s</s></p>"
+    },
+    "google docs b": {
+      "input": "<p><b style=\"font-weight: normal;\" id=\"docs-internal-guid-1\">gdocs</b></p>",
+      "html": "<p>gdocs</p>"
+    },
+    "bare spans": {
+      "input": "<p><span>bare</span> <span class=\"foo\">cls</span> <span style=\"font-family: Arial;\">font</span></p>",
+      "html": "<p>bare cls font</p>"
+    },
+    "colour and bold": {
+      "input": "<p><span style=\"color: #e03131; font-weight: bold;\">both</span></p>",
+      "html": "<p><strong><span class=\"wysio-color-red\">both</span></strong></p>"
+    },
+    "all marks": {
+      "input": "<p><span style=\"font-weight: bold; font-style: italic; text-decoration: underline; color: #1971c2; background-color: #ffec99;\">all</span></p>",
+      "html": "<p><strong><em><u><span class=\"wysio-color-blue\"><mark class=\"wysio-highlight-yellow\">all</mark></span></u></em></strong></p>"
+    },
+    "styles on a paragraph": {
+      "input": "<p style=\"text-align: center; color: #e03131;\">c</p>",
+      "html": "<p class=\"wysio-align-center\"><span class=\"wysio-color-red\">c</span></p>"
+    },
+    "bold around italic": {
+      "input": "<p><span style=\"font-weight: bold;\">a <em>b</em> c</span></p>",
+      "html": "<p><strong>a <em>b</em> c</strong></p>"
+    },
+    "empty coloured span": {
+      "input": "<p>x<span style=\"color: #e03131;\"></span>y</p>",
+      "html": "<p>xy</p>"
+    }
+  }
+}

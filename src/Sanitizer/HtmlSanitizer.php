@@ -70,13 +70,17 @@ class HtmlSanitizer
 
     private bool $allowDataImages;
 
+    private InlineStyles $inlineStyles;
+
     private int $maxInputLength;
 
     private ?SymfonySanitizer $sanitizer = null;
 
     /**
      * @param  array<string, mixed>  $config  The shape of config('wysio.sanitizer'), plus
-     *                                        `text_colors` / `highlight_colors`: palette names.
+     *                                        `text_colors` / `highlight_colors`: palette
+     *                                        names, or name => hex to also convert inline
+     *                                        `color` / `background-color` with those values.
      */
     public function __construct(array $config = [])
     {
@@ -88,20 +92,50 @@ class HtmlSanitizer
         $this->imageHosts = array_values($config['image_hosts'] ?? []);
         $this->allowDataImages = (bool) ($config['allow_data_images'] ?? false);
         $this->maxInputLength = (int) ($config['max_input_length'] ?? 1_000_000);
+        $text = $config['text_colors'] ?? [];
+        $highlight = $config['highlight_colors'] ?? [];
         $this->classes = self::editorClasses(
-            $config['text_colors'] ?? [],
-            $config['highlight_colors'] ?? [],
+            array_is_list($text) ? $text : array_keys($text),
+            array_is_list($highlight) ? $highlight : array_keys($highlight),
+        );
+        $this->inlineStyles = new InlineStyles(
+            array_is_list($text) ? [] : self::byValue($text),
+            array_is_list($highlight) ? [] : self::byValue($highlight),
         );
     }
 
+    /**
+     * Sanitises HTML into what the editor would output for it: inline formatting from
+     * other editors is converted first (see InlineStyles), and the result is written
+     * the way the editor's getHTML() writes it (see Serialization).
+     */
     public function sanitize(string $html): string
     {
-        $html = $this->sanitizer()->sanitize($html);
+        $html = $this->sanitizer()->sanitize($this->inlineStyles->convert($html));
 
         // An image whose src was rejected would remain as an empty <img />. The
         // sanitiser's output is well-formed with double-quoted, escaped attribute
         // values, so a strict pattern is enough to find those.
-        return preg_replace('#<img(?: (?!src=)[a-z-]+(?:="[^"]*")?)* />#', '', $html) ?? $html;
+        $html = preg_replace('#<img(?: (?!src=)[a-z-]+(?:="[^"]*")?)* />#', '', $html) ?? $html;
+
+        return Serialization::likeEditor($html);
+    }
+
+    /**
+     * @param  array<string, string>  $palette  name => hex
+     * @return array<string, string> hex => name
+     */
+    private static function byValue(array $palette): array
+    {
+        $byValue = [];
+        foreach ($palette as $name => $hex) {
+            $hex = InlineStyles::normalizeColor((string) $hex);
+            if ($hex !== null) {
+                $byValue[$hex] ??= $name;
+            }
+        }
+
+        return $byValue;
     }
 
     /**

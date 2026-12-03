@@ -4,6 +4,11 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+### Changed
+
+- `Wysio::sanitize()` (and so the cast, the validation rule and the renderers) converts inline formatting from other editors the way the editor does: `text-align` and `align` to alignment classes; `font-weight`, `font-style`, `text-decoration`, `<b>`, `<i>`, `<del>` and `<strike>` to `<strong>`, `<em>`, `<u>` and `<s>`; `color` and `background-color` with an exact palette value to the palette's classes. Before, older TinyMCE content lost its alignment, colours and styled bold.
+- `Wysio::sanitize()` writes its output the way the editor's `getHTML()` does: `'`, `"`, `` ` ``, `+`, `=` and `@` no longer become numeric entities, non-breaking spaces become `&nbsp;`, void elements end in `>` and empty attributes in `=""`. Bare `<span>`s are unwrapped and empty inline formatting removed. Sanitising the editor's own output now changes nothing, byte for byte.
+
 ## [0.1.0-alpha.4] - 2026-12-03
 
 For use next to `wysio@0.2.0-alpha.4` and `@wysio/vue@0.1.0-alpha.1`.
