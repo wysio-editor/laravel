@@ -58,6 +58,8 @@ it('writes dark-theme rules for colours with a dark value', function () {
         '.wysio-color-brand { color: #112233; }',
         "[data-theme='dark'] .wysio-color-brand { color: #99ccff; }",
         "@media (prefers-color-scheme: dark) { [data-theme='auto'] .wysio-color-brand { color: #99ccff; } }",
+        "[data-theme='dark'] [data-theme='light'] .wysio-color-brand { color: #112233; }",
+        "@media (prefers-color-scheme: dark) { [data-theme='auto'] [data-theme='light'] .wysio-color-brand { color: #112233; } }",
     ]))
         ->and(Palette::make('text', ['brand' => ['value' => '#123', 'dark' => '#9cf']])->toEditorOption())
         ->toBe([['name' => 'brand', 'value' => '#112233', 'dark' => '#99ccff']]);

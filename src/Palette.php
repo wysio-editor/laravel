@@ -105,7 +105,8 @@ final class Palette
     /**
      * CSS rules for the palette's classes, exactly as the editor's paletteCSS() writes
      * them: the light rules, then for colours with a dark value a rule for
-     * data-theme="dark" and one for data-theme="auto" with a dark OS setting.
+     * data-theme="dark" and one for data-theme="auto" with a dark OS setting, then
+     * rules that restore the light value under a nested data-theme="light".
      */
     public function css(): string
     {
@@ -120,6 +121,14 @@ final class Palette
             if (isset($c['dark'])) {
                 $rules[] = "[data-theme='dark'] .{$prefix}{$c['name']} { {$this->declarations($c['dark'])} }";
                 $rules[] = "@media (prefers-color-scheme: dark) { [data-theme='auto'] .{$prefix}{$c['name']} { {$this->declarations($c['dark'])} } }";
+            }
+        }
+
+        // data-theme="light" inside a dark or auto theme: back to the light value.
+        foreach ($this->colors as $c) {
+            if (isset($c['dark'])) {
+                $rules[] = "[data-theme='dark'] [data-theme='light'] .{$prefix}{$c['name']} { {$this->declarations($c['value'])} }";
+                $rules[] = "@media (prefers-color-scheme: dark) { [data-theme='auto'] [data-theme='light'] .{$prefix}{$c['name']} { {$this->declarations($c['value'])} } }";
             }
         }
 
