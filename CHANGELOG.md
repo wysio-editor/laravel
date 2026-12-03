@@ -4,13 +4,19 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.4] - 2026-12-03
+
+For use next to `wysio@0.2.0-alpha.4` and `@wysio/vue@0.1.0-alpha.1`.
+
 ### Added
 
+- French validation messages.
 - Palette colours accept a `dark` value (`'ink' => ['value' => '#343a40', 'dark' => '#ced4da']`) for the editor's dark theme. The built-in text colours keep their own dark values.
 
 ### Changed
 
 - `Wysio::paletteCss()` writes the same CSS as the editor's `paletteCSS()`: highlights also set a readable text colour (`--wysio-highlight-fg`), and colours with a dark value get rules for `data-theme="dark"` and `data-theme="auto"`.
+- Bundled editor build updated to `wysio@0.2.0-alpha.4`: built-in French locale (the Blade component's `locale` follows a French app locale), `data-theme="auto"` for dark mode that follows the OS setting, readable highlight text and lighter text colours in the dark theme. Republish local assets as before (`laravel-assets` tag on `composer update`, or `--tag=wysio-assets --force`).
 
 ## [0.1.0-alpha.3] - 2026-12-03
 
@@ -72,7 +78,8 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.3...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.4...HEAD
+[0.1.0-alpha.4]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.3...v0.1.0-alpha.4
 [0.1.0-alpha.3]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.2...v0.1.0-alpha.3
 [0.1.0-alpha.2]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.1...v0.1.0-alpha.2
 [0.1.0-alpha.1]: https://github.com/wysio-editor/laravel/compare/v0.0.1...v0.1.0-alpha.1
