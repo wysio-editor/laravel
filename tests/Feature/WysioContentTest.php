@@ -162,11 +162,14 @@ describe('string rule', function () {
     });
 });
 
-it('translates its own messages', function () {
-    app()->setLocale('nl');
+it('translates its own messages', function (string $locale, string $message) {
+    app()->setLocale($locale);
 
-    expect(errors('nope', new WysioContent('json')))->toBe(['Het body veld moet geldige JSON-inhoud bevatten.']);
-});
+    expect(errors('nope', new WysioContent('json')))->toBe([$message]);
+})->with([
+    'Dutch' => ['nl', 'Het body veld moet geldige JSON-inhoud bevatten.'],
+    'French' => ['fr', 'Le champ body doit contenir un contenu JSON valide.'],
+]);
 
 it('rejects unknown formats', function () {
     new WysioContent('docx');
