@@ -6,8 +6,9 @@
  *   <div class="wysio-prose">…stored HTML…</div>
  *
  * The content inherits the page's font and colour. Theme it with the --wysio-*
- * variables below, on .wysio-prose or an ancestor; data-theme="dark" on it or an
- * ancestor switches to the dark values.
+ * variables below, on .wysio-prose or an ancestor. data-theme="dark" on it or an
+ * ancestor switches to the dark values; data-theme="auto" follows the OS setting
+ * (prefers-color-scheme). Without data-theme, the light values apply.
  */
 .wysio,
 .wysio-prose {
@@ -37,6 +38,25 @@
 .wysio-prose[data-theme='dark'],
 [data-theme='dark'] .wysio-prose {
   --wysio-table-header-bg: #161b22;
+}
+
+/* data-theme="auto": the same dark values when the OS prefers a dark scheme. */
+@media (prefers-color-scheme: dark) {
+  .wysio[data-theme='auto'],
+  [data-theme='auto'] .wysio:not([data-theme='light']),
+  .wysio-prose[data-theme='auto'],
+  [data-theme='auto'] .wysio-prose:not([data-theme='light']) {
+    --wysio-muted: #8b949e;
+    --wysio-border: #30363d;
+    --wysio-accent: #4493f8;
+    --wysio-code-bg: rgb(255 255 255 / 0.1);
+    --wysio-quote-border: #3d444d;
+  }
+
+  .wysio-prose[data-theme='auto'],
+  [data-theme='auto'] .wysio-prose:not([data-theme='light']) {
+    --wysio-table-header-bg: #161b22;
+  }
 }
 
 .wysio-prose {
@@ -207,7 +227,8 @@
 
 /* Highlight */
 :is(.wysio-content, .wysio-prose) mark {
-  color: inherit;
+  /* Highlight colours set a readable text colour for their background. */
+  color: var(--wysio-highlight-fg, inherit);
   padding: 0 0.1em;
   border-radius: 2px;
 }
@@ -239,25 +260,86 @@
 }
 .wysio-highlight-yellow {
   background-color: #ffec99;
+  --wysio-highlight-fg: #1f2328;
 }
 .wysio-highlight-green {
   background-color: #b2f2bb;
+  --wysio-highlight-fg: #1f2328;
 }
 .wysio-highlight-blue {
   background-color: #a5d8ff;
+  --wysio-highlight-fg: #1f2328;
 }
 .wysio-highlight-pink {
   background-color: #fcc2d7;
+  --wysio-highlight-fg: #1f2328;
 }
 .wysio-highlight-orange {
   background-color: #ffd8a8;
+  --wysio-highlight-fg: #1f2328;
 }
 .wysio-highlight-violet {
   background-color: #d0bfff;
+  --wysio-highlight-fg: #1f2328;
 }
 .wysio-highlight-red {
   background-color: #ffc9c9;
+  --wysio-highlight-fg: #1f2328;
 }
 .wysio-highlight-gray {
   background-color: #e9ecef;
+  --wysio-highlight-fg: #1f2328;
+}
+
+/* Default text colours in the dark theme: lighter, for contrast on dark backgrounds. */
+[data-theme='dark'] .wysio-color-gray {
+  color: #adb5bd;
+}
+[data-theme='dark'] .wysio-color-red {
+  color: #ff6b6b;
+}
+[data-theme='dark'] .wysio-color-orange {
+  color: #ff922b;
+}
+[data-theme='dark'] .wysio-color-green {
+  color: #51cf66;
+}
+[data-theme='dark'] .wysio-color-teal {
+  color: #22b8cf;
+}
+[data-theme='dark'] .wysio-color-blue {
+  color: #4dabf7;
+}
+[data-theme='dark'] .wysio-color-violet {
+  color: #9775fa;
+}
+[data-theme='dark'] .wysio-color-pink {
+  color: #f06595;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='auto'] .wysio-color-gray {
+    color: #adb5bd;
+  }
+  [data-theme='auto'] .wysio-color-red {
+    color: #ff6b6b;
+  }
+  [data-theme='auto'] .wysio-color-orange {
+    color: #ff922b;
+  }
+  [data-theme='auto'] .wysio-color-green {
+    color: #51cf66;
+  }
+  [data-theme='auto'] .wysio-color-teal {
+    color: #22b8cf;
+  }
+  [data-theme='auto'] .wysio-color-blue {
+    color: #4dabf7;
+  }
+  [data-theme='auto'] .wysio-color-violet {
+    color: #9775fa;
+  }
+  [data-theme='auto'] .wysio-color-pink {
+    color: #f06595;
+  }
 }
