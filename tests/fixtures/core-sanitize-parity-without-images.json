@@ -1,5 +1,5 @@
 {
-  "generatedWith": "wysio@1.0.0-rc.0 getHTML()",
+  "generatedWith": "wysio@1.0.0 getHTML()",
   "fixtures": {
     "image only": {
       "input": "<p><img src=\"https://example.com/a.png\" alt=\"x\" width=\"100\"></p>",
