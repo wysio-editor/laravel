@@ -16,6 +16,8 @@ For use next to `wysio@0.2.0-alpha.6` and `@wysio/vue@0.1.0-alpha.2`.
 
 ## [0.1.0-alpha.6] - 2026-12-03
 
+> **Broken on PHP 8.4 and 8.5:** `Wysio::sanitize()` fails with `Class "Masterminds\HTML5" not found` for input with styles or wrapper tags, unless another package installs `masterminds/html5`. Use 0.1.0-alpha.7 or later.
+
 For use next to `wysio@0.2.0-alpha.6` and `@wysio/vue@0.1.0-alpha.2`.
 
 ### Added
@@ -36,6 +38,8 @@ For use next to `wysio@0.2.0-alpha.6` and `@wysio/vue@0.1.0-alpha.2`.
 - Bundled editor build updated to `wysio@0.2.0-alpha.6`: inline code keeps its spaces, `.wysio-prose` shows them, and `text-decoration: underline line-through` gives both marks.
 
 ## [0.1.0-alpha.5] - 2026-12-03
+
+> **Broken on PHP 8.4 and 8.5:** `Wysio::sanitize()` fails with `Class "Masterminds\HTML5" not found` for input with styles or wrapper tags, unless another package installs `masterminds/html5`. Use 0.1.0-alpha.7 or later.
 
 For use next to `wysio@0.2.0-alpha.5` and `@wysio/vue@0.1.0-alpha.2`.
 
