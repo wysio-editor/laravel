@@ -2,7 +2,7 @@
 
 First-class Laravel support for [Wysio Editor](https://www.wysio-editor.com), a self-hosted, MIT-licensed WYSIWYG editor built on ProseMirror: a Blade component, a server-side HTML sanitiser, a validation rule, an Eloquent cast and server-side rendering of the editor's HTML, JSON and Markdown.
 
-> **Alpha.** The API can still change between alpha releases. Livewire and Filament support come later.
+> **Release candidate for 1.0.** The API is frozen: [API.md](API.md) lists what 1.x keeps stable. Livewire and Filament support come later.
 
 - **Blade component**: `<x-wysio-editor name="body" />` in any form. Assets load once per page, only where an editor is used.
 - **Sanitiser**: an allow-list that mirrors the editor's schema, built on `symfony/html-sanitizer`.
@@ -12,8 +12,6 @@ First-class Laravel support for [Wysio Editor](https://www.wysio-editor.com), a 
 - **Vue / Inertia**: use `@wysio/vue` from npm with the PHP helpers above. The package never loads editor JavaScript or CSS unless you use the Blade component.
 
 Requires PHP 8.2+ and Laravel 12 or 13.
-
-> What 1.0 keeps stable is listed in [API.md](API.md).
 
 ## Contents
 
@@ -33,7 +31,7 @@ Requires PHP 8.2+ and Laravel 12 or 13.
 ## Installation
 
 ```sh
-composer require wysio/laravel:^0.1@alpha
+composer require wysio/laravel:^1.0@RC
 ```
 
 The service provider and the `Wysio` facade are registered automatically.
@@ -124,7 +122,7 @@ This adds `prose.css` (local or CDN, following the `assets` config) and a `<styl
 Install the editor from npm:
 
 ```sh
-npm install wysio@alpha @wysio/vue@alpha
+npm install wysio @wysio/vue   # or @wysio/react
 ```
 
 ```vue
@@ -395,7 +393,7 @@ PHP=8.4 bin/dev test      # another PHP version
 `resources/dist/` holds the editor's browser build, copied from the `wysio` npm package. After an editor release:
 
 ```sh
-bin/sync-assets.sh 0.2.0-alpha.2   # or a dist-tag: bin/sync-assets.sh alpha
+bin/sync-assets.sh 1.0.0-rc.0   # or a dist-tag: bin/sync-assets.sh latest
 bin/dev test
 ```
 

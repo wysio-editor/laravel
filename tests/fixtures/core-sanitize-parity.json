@@ -1,5 +1,5 @@
 {
-  "generatedWith": "wysio@0.2.0-alpha.7 getHTML()",
+  "generatedWith": "wysio@1.0.0-rc.0 getHTML()",
   "fixtures": {
     "punctuation": {
       "input": "<p>auto's and \"quotes\", a `b` & c, 1+1=2, info@example.com, ＜wide＞</p>",
