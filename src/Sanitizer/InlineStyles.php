@@ -23,6 +23,8 @@ use Masterminds\HTML5;
  *   inline content become paragraphs, unless the sanitiser allows them.
  *
  * Input without styles or those tags (such as the editor's own output) is returned as is.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class InlineStyles
 {

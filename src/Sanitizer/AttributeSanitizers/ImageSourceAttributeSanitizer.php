@@ -8,6 +8,8 @@ use Symfony\Component\HtmlSanitizer\Visitor\AttributeSanitizer\AttributeSanitize
 /**
  * `data:` image sources (only reachable when data images are allowed) must be
  * base64 raster images, like the editor's own check: no SVG, no other media types.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class ImageSourceAttributeSanitizer implements AttributeSanitizerInterface
 {

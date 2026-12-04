@@ -6,6 +6,8 @@ use JsonException;
 
 /**
  * A ProseMirror JSON document as the editor produces it ({"type": "doc", "content": [...]}).
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class JsonDocument
 {

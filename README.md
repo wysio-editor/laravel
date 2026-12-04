@@ -13,6 +13,8 @@ First-class Laravel support for [Wysio Editor](https://www.wysio-editor.com), a 
 
 Requires PHP 8.2+ and Laravel 12 or 13.
 
+> What 1.0 keeps stable is listed in [API.md](API.md).
+
 ## Contents
 
 - [Installation](#installation)
@@ -170,6 +172,7 @@ public function share(Request $request): array
 ## Blade component
 
 ```blade
+<label for="body">Body</label>
 <x-wysio-editor
     name="body"
     :value="$post->body"
@@ -177,7 +180,8 @@ public function share(Request $request): array
     toolbar="default"
     placeholder="Start writing…"
     locale="nl"
-    label="Body"
+    id="body"
+    min-height="300"
     :options="['sticky' => true]"
     class="mt-4"
 />
@@ -191,13 +195,15 @@ public function share(Request $request): array
 | `toolbar` | `defaults.toolbar` | A preset from `config('wysio.toolbars')`, an array of item names, or `false`. |
 | `placeholder` | `defaults.placeholder` | Shown while the editor is empty. |
 | `locale` | app locale | UI language (`en`, `nl`, `fr`). |
-| `label` | | Accessible name of the editing area. |
+| `id` | | Id of the editing area: a `<label for>` with this id names the editor and focuses it when clicked. |
+| `min-height` | `10rem` | Minimum height of the editing area: pixels (`300`) or a CSS length (`20rem`). |
+| `label` | | Accessible name of the editing area, when there is no visible `<label>`. |
 | `options` | `[]` | Any other editor option that JSON can hold, such as `sticky` or `toolbarMode`. |
 
-Other attributes (`class`, `id`, …) go on the wrapper `div`.
+Other attributes (`class`, `data-*`, …) go on the wrapper `div`.
 
 - The component renders a `<textarea>` that the editor replaces. Its value stays escaped until the editor has parsed it through its schema, and without JavaScript the textarea still works.
-- When the field has validation errors, the wrapper gets the `wysio-blade-invalid` class and the textarea gets `aria-invalid`.
+- When the field has validation errors, the wrapper gets the `wysio-blade-invalid` class and the editing area (and the fallback textarea) `aria-invalid`. To point at your error message, add `:options="['attributes' => ['aria-describedby' => 'body-error']]"`.
 - `format="markdown"` loads the larger editor bundle that includes Markdown support, only on pages that need it.
 
 ### Assets

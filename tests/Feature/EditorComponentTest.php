@@ -126,6 +126,22 @@ describe('forms', function () {
             ->toContain('>&lt;p&gt;Old&lt;/p&gt;</textarea>');
     });
 
+    it('puts the error state on the editing area too', function () {
+        view()->share('errors', (new ViewErrorBag)->put('default', new MessageBag(['body' => ['Required.']])));
+
+        expect(options(page('<x-wysio-editor name="body" :options="[\'attributes\' => [\'aria-describedby\' => \'body-error\']]" />'))['attributes'])
+            ->toBe(['aria-invalid' => 'true', 'aria-describedby' => 'body-error']);
+    });
+
+    it('gives the editing area the id, for <label for>, and a minimum height', function () {
+        $html = page('<label for="body">Body</label><x-wysio-editor name="body" id="body" min-height="300" class="mt-2" />');
+
+        expect(options($html))->toMatchArray(['id' => 'body', 'minHeight' => 300])
+            ->and(options(page('<x-wysio-editor name="b" min-height="20rem" />'))['minHeight'])->toBe('20rem')
+            ->and($html)->toContain('<div class="wysio-blade mt-2">')
+            ->and(substr_count($html, 'id="body"'))->toBe(0);
+    });
+
     it('has no error state without errors', function () {
         view()->share('errors', new ViewErrorBag);
 

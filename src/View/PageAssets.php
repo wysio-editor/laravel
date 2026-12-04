@@ -15,6 +15,8 @@ use Wysio\Laravel\Wysio;
  * Markdown. If a Markdown editor comes after the plain bundle was already pushed,
  * the full bundle is added too; it registers the same globals, and the editors are
  * created after both have loaded.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 class PageAssets
 {
