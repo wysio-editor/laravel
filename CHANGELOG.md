@@ -4,6 +4,24 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.8] - 2026-12-04
+
+For use next to `wysio@0.2.0-alpha.7`, `@wysio/vue@0.1.0-alpha.3` and `@wysio/react@0.1.0-alpha.1`.
+
+### Added
+
+- `API.md`: what 1.0 keeps stable. Implementation classes (`Assets`, `View\PageAssets`, `Rendering\*`, `Sanitizer\InlineStyles`, `Sanitizer\Serialization`, the attribute sanitisers) are marked `@internal`.
+- `<x-wysio-editor min-height="300">`: minimum height of the editing area, in pixels or as a CSS length (`20rem`).
+
+### Changed
+
+- `<x-wysio-editor id="…">` now sets the editing area's id, so `<label for="…">` names the editor and focuses it. Before, the id went on the wrapper `div`.
+- With validation errors, `<x-wysio-editor>` puts `aria-invalid` on the editing area, where screen readers are. Add `aria-describedby` through `:options="['attributes' => [...]]"`.
+- Bundled editor build updated to `wysio@0.2.0-alpha.7`:
+  - the `attributes` option;
+  - web component labels, the `options` attribute, `ready`/`error` events;
+  - security: `formatHTML()` parses in an inert document (not used by this package).
+
 ## [0.1.0-alpha.7] - 2026-12-04
 
 For use next to `wysio@0.2.0-alpha.6` and `@wysio/vue@0.1.0-alpha.2`.
@@ -144,7 +162,8 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.7...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.8...HEAD
+[0.1.0-alpha.8]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.7...v0.1.0-alpha.8
 [0.1.0-alpha.7]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.6...v0.1.0-alpha.7
 [0.1.0-alpha.6]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.5...v0.1.0-alpha.6
 [0.1.0-alpha.5]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.4...v0.1.0-alpha.5
