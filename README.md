@@ -2,7 +2,7 @@
 
 First-class Laravel support for [Wysio Editor](https://www.wysio-editor.com), a self-hosted, MIT-licensed WYSIWYG editor built on ProseMirror: a Blade component, a server-side HTML sanitiser, a validation rule, an Eloquent cast and server-side rendering of the editor's HTML, JSON and Markdown.
 
-> **Release candidate for 1.0.** The API is frozen: [API.md](API.md) lists what 1.x keeps stable. Livewire and Filament support come later.
+> Stable since 1.0.0: [API.md](API.md) lists what 1.x keeps stable. Livewire and Filament support come later.
 
 - **Blade component**: `<x-wysio-editor name="body" />` in any form. Assets load once per page, only where an editor is used.
 - **Sanitiser**: an allow-list that mirrors the editor's schema, built on `symfony/html-sanitizer`.
@@ -31,7 +31,7 @@ Requires PHP 8.2+ and Laravel 12 or 13.
 ## Installation
 
 ```sh
-composer require wysio/laravel:^1.0@RC
+composer require wysio/laravel
 ```
 
 The service provider and the `Wysio` facade are registered automatically.
@@ -393,7 +393,7 @@ PHP=8.4 bin/dev test      # another PHP version
 `resources/dist/` holds the editor's browser build, copied from the `wysio` npm package. After an editor release:
 
 ```sh
-bin/sync-assets.sh 1.0.0-rc.0   # or a dist-tag: bin/sync-assets.sh latest
+bin/sync-assets.sh 1.0.0   # or a dist-tag: bin/sync-assets.sh latest
 bin/dev test
 ```
 

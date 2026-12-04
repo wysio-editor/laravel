@@ -4,6 +4,21 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-04
+
+The first stable release, for use next to `wysio`, `@wysio/vue` and `@wysio/react` 1.0. [API.md](API.md) lists what 1.x keeps stable.
+
+What's in it:
+
+- **Blade:** `<x-wysio-editor>` (old input, validation errors, `id` and labels, `min-height`, toolbar presets), assets loaded once per page from `public/vendor/wysio` or jsDelivr with Subresource Integrity, `@wysioAssets` and `@wysioProseStyles`, and CSP nonces.
+- **Sanitiser:** `Wysio::sanitize()`, safe to render. Its output matches the editor's own `getHTML()` byte for byte, it converts inline formatting from TinyMCE, Word and Google Docs, and its allow-list can be adjusted (`remove_elements`, the fluent API).
+- **Validation and storage:** the `wysio` rule / `WysioContent` (HTML, JSON or Markdown, maximum length, required) with English, Dutch and French messages, and the `WysioHtml` Eloquent cast.
+- **Rendering:** `renderJson()`, `renderMarkdown()` and `toText()` on the server.
+- **Palettes:** one definition for the editor, the sanitiser and display CSS, with dark-theme values.
+- **Bundled editor:** `wysio@1.0.0`.
+
+The versions below are the pre-releases that led up to 1.0.0.
+
 ## [1.0.0-rc.1] - 2026-12-04
 
 First release candidate for 1.0, for use next to `wysio`, `@wysio/vue` and `@wysio/react` `1.0.0-rc.0`. The API is frozen: [API.md](API.md) lists what 1.x keeps stable. Until 1.0.0 only fixes go in.
@@ -171,7 +186,8 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v1.0.0-rc.1...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/wysio-editor/laravel/compare/v1.0.0-rc.1...v1.0.0
 [1.0.0-rc.1]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.8...v1.0.0-rc.1
 [0.1.0-alpha.8]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.7...v0.1.0-alpha.8
 [0.1.0-alpha.7]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.6...v0.1.0-alpha.7
