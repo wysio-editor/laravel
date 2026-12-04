@@ -6,6 +6,8 @@ namespace Wysio\Laravel\Rendering;
  * ProseMirror JSON (as produced by the editor) to HTML, matching the editor's
  * getHTML() node by node. Unknown nodes are dropped with their content; unknown
  * marks are ignored. The output is not yet sanitised: Wysio::renderJson() does that.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class JsonRenderer
 {

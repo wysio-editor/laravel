@@ -8,6 +8,8 @@ use League\CommonMark\GithubFlavoredMarkdownConverter;
  * Markdown (CommonMark + GFM tables and strikethrough, like the editor) to HTML.
  * Raw HTML in the Markdown is escaped, as in the editor. The output is not yet
  * sanitised: Wysio::renderMarkdown() does that.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class MarkdownRenderer
 {

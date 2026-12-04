@@ -5,6 +5,8 @@ namespace Wysio\Laravel\Rendering;
 /**
  * Plain text from sanitised HTML: one line per block, for excerpts, search indexes
  * and length checks.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class PlainText
 {

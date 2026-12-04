@@ -25,6 +25,8 @@ namespace Wysio\Laravel\Sanitizer;
  *
  * Only for the sanitiser's own output: well-formed, with double-quoted attribute values
  * in which `<` and `>` are encoded, so tags can be matched with a pattern.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class Serialization
 {

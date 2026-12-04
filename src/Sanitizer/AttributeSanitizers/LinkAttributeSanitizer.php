@@ -8,6 +8,8 @@ use Symfony\Component\HtmlSanitizer\Visitor\AttributeSanitizer\AttributeSanitize
 /**
  * Links may only open in a new tab (`target="_blank"`), and `rel` keeps only link
  * types that restrict what the linked page gets.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 final class LinkAttributeSanitizer implements AttributeSanitizerInterface
 {

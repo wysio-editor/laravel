@@ -7,6 +7,8 @@ use RuntimeException;
 /**
  * The editor build shipped in resources/dist (written by bin/sync-assets.sh).
  * manifest.json is the single source of truth for the bundled editor version.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
  */
 class Assets
 {

@@ -34,6 +34,8 @@ class Editor extends Component
 
     /**
      * @param  string|list<string>|false|null  $toolbar  A preset name from config('wysio.toolbars') or item names.
+     * @param  string|null  $id  Id of the editing area, so `<label for="…">` names and focuses the editor.
+     * @param  int|string|null  $minHeight  Minimum height of the editing area: pixels or a CSS length.
      * @param  array<string, mixed>  $options  Any other editor options that JSON can hold.
      */
     public function __construct(
@@ -44,6 +46,8 @@ class Editor extends Component
         ?string $placeholder = null,
         ?string $locale = null,
         ?string $label = null,
+        ?string $id = null,
+        int|string|null $minHeight = null,
         array $options = [],
     ) {
         if (! in_array($format, WysioContent::FORMATS, true)) {
@@ -54,10 +58,18 @@ class Editor extends Component
         $this->content = $this->stringify(old($this->key, $value));
 
         $editorOptions = [...$options, 'format' => $format];
-        foreach (['toolbar' => $toolbar, 'placeholder' => $placeholder, 'locale' => $locale, 'ariaLabel' => $label] as $option => $given) {
+        // min-height="300" arrives as a string: pixels, as in the editor ('20rem' stays a CSS length).
+        if (is_string($minHeight) && is_numeric($minHeight)) {
+            $minHeight = (int) $minHeight;
+        }
+        foreach (['toolbar' => $toolbar, 'placeholder' => $placeholder, 'locale' => $locale, 'ariaLabel' => $label, 'id' => $id, 'minHeight' => $minHeight] as $option => $given) {
             if ($given !== null) {
                 $editorOptions[$option] = $given;
             }
+        }
+        // The error state belongs on the editing area, where screen readers are.
+        if ($this->hasError()) {
+            $editorOptions['attributes'] = ['aria-invalid' => 'true', ...$options['attributes'] ?? []];
         }
         if ($format === 'markdown') {
             $editorOptions['plugins'] = array_values(array_unique([...$options['plugins'] ?? [], 'markdown']));

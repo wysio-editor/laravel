@@ -5,7 +5,10 @@ namespace Wysio\Laravel\Sanitizer\AttributeSanitizers;
 use Symfony\Component\HtmlSanitizer\HtmlSanitizerConfig;
 use Symfony\Component\HtmlSanitizer\Visitor\AttributeSanitizer\AttributeSanitizerInterface;
 
-/** Keeps only allow-listed class names, per element; drops `class` when none are left. */
+/** Keeps only allow-listed class names, per element; drops `class` when none are left.
+ *
+ * @internal Not part of the public API (see API.md); may change in a minor release.
+ */
 final class ClassAttributeSanitizer implements AttributeSanitizerInterface
 {
     /** @param  array<string, list<string>>  $classes  element => allowed class names */
