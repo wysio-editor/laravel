@@ -131,11 +131,15 @@ tests/                          # Pest + Orchestra Testbench
 
 ### Acceptance criteria for phase 2
 
+Status: **met** with 0.1.0-alpha.7 (Indigo, a Laravel + Inertia + Vue app, runs on `@wysio/vue` with this package's PHP helpers).
+
 - A fresh Laravel app can `composer require wysio/laravel`, publish assets, drop `<x-wysio-editor name="body" />` in a form, submit, validate with `WysioContent`, store via the `WysioHtml` cast, and render safely.
 - A Laravel + Inertia + Vue app uses `@wysio/vue` from npm with only the PHP helpers from this package, and no extra editor JS/CSS is loaded from the package.
 - All tests pass in CI.
 
-## Later (not phase 2)
+## Next (phase 3 and later)
+
+See the phase 3 plan in the wysio repo's CLAUDE.md (1.0 release, docs, `getHTML()` ↔ `Wysio::sanitize()` parity as part of the API freeze). Here, in order:
 
 - Image upload endpoint (route + controller, configurable disk) for the editor's upload adapter.
 - Livewire binding (`wire:model` support).
