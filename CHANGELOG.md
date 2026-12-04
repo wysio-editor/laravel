@@ -4,6 +4,16 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [0.1.0-alpha.7] - 2026-12-04
+
+For use next to `wysio@0.2.0-alpha.6` and `@wysio/vue@0.1.0-alpha.2`.
+
+### Fixed
+
+- `Wysio::sanitize()` failed with `Class "Masterminds\HTML5" not found` on PHP 8.4 and 8.5 (since 0.1.0-alpha.5) for input with `style`/`align` attributes or tags such as `<b>`, `<div>` or `<h5>`, unless another package happened to install `masterminds/html5`. It is now a direct dependency.
+- `Wysio::sanitize()` handles whitespace the way the editor does: in paragraphs and headings, runs of whitespace collapse and spaces are trimmed at block edges and after line breaks, so removing an inline element no longer leaves a double space. `&nbsp;` and code are kept.
+- An `<a>` whose `href` was removed (such as a `javascript:` link) becomes plain text instead of a bare `<a>`, and a document that is only one empty paragraph is `''`, as with the editor's `getHTML()`.
+
 ## [0.1.0-alpha.6] - 2026-12-03
 
 For use next to `wysio@0.2.0-alpha.6` and `@wysio/vue@0.1.0-alpha.2`.
@@ -130,7 +140,8 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.6...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.7...HEAD
+[0.1.0-alpha.7]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.6...v0.1.0-alpha.7
 [0.1.0-alpha.6]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.5...v0.1.0-alpha.6
 [0.1.0-alpha.5]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.4...v0.1.0-alpha.5
 [0.1.0-alpha.4]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.3...v0.1.0-alpha.4
