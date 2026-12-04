@@ -147,7 +147,7 @@ describe('configuration', function () {
     it('restricts link schemes', function () {
         config(['wysio.sanitizer.link_schemes' => ['https']]);
 
-        expect(Wysio::sanitize('<a href="http://a.test">x</a><a href="mailto:a@b.test">y</a>'))->toBe('<p><a>x</a><a>y</a></p>');
+        expect(Wysio::sanitize('<a href="http://a.test">x</a><a href="mailto:a@b.test">y</a>'))->toBe('<p>xy</p>');
     });
 
     it('restricts image hosts', function () {
@@ -247,7 +247,7 @@ describe('fluent overrides', function () {
             ->allowDataImages();
 
         expect(html($sanitizer->sanitize('<a href="http://a.test">x</a><img src="https://other.test/a.png"><img src="data:image/gif;base64,R0lGOD==">')))
-            ->toBe('<p><a>x</a><img src="data:image/gif;base64,R0lGOD=="></p>');
+            ->toBe('<p>x<img src="data:image/gif;base64,R0lGOD=="></p>');
     });
 });
 
@@ -304,4 +304,16 @@ describe('serialisation like the editor', function () {
         'nbsp as entity' => ["<p>a\u{A0}b&nbsp;c</p>", '<p>a&nbsp;b&nbsp;c</p>'],
         'markup characters still encoded' => ['<p>&lt;script&gt; &amp; 5 &gt; 4</p>', '<p>&lt;script&gt; &amp; 5 &gt; 4</p>'],
     ]);
+});
+
+describe('output matches the editor without the image plugin', function () {
+    // tests/fixtures/core-sanitize-parity-without-images.json: getHTML() with
+    // removePlugins: ['image'], here with remove_elements: ['img'].
+    $fixtures = json_decode(file_get_contents(__DIR__.'/../fixtures/core-sanitize-parity-without-images.json'), true)['fixtures'];
+
+    it('for', function (string $input, string $expected) {
+        config(['wysio.sanitizer.remove_elements' => ['img']]);
+
+        expect(Wysio::sanitize($input))->toBe($expected);
+    })->with(array_map(fn ($f) => [$f['input'], $f['html']], $fixtures));
 });

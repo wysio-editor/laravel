@@ -84,7 +84,7 @@ it('sanitises attribute values from the JSON', function () {
 
     $html = Wysio::renderJson($json);
 
-    expect($html)->toBe('<p><a>x</a>&lt;script&gt;alert(1)&lt;/script&gt;</p>');
+    expect($html)->toBe('<p>x&lt;script&gt;alert(1)&lt;/script&gt;</p>');
 });
 
 it('normalises attributes like the editor', function () {

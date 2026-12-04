@@ -18,7 +18,10 @@ namespace Wysio\Laravel\Sanitizer;
  *   is wrapped in `<p>`, and whitespace between blocks is removed, as in the editor's
  *   schema;
  * - links get `rel="noopener noreferrer"` with `target="_blank"` and no `rel` otherwise,
- *   in the editor's attribute order (href, target, rel).
+ *   in the editor's attribute order (href, target, rel); an `<a>` without an allowed
+ *   `href` is unwrapped;
+ * - whitespace in paragraphs and headings is collapsed and trimmed as the editor's parser
+ *   does, and a document of one empty paragraph is empty.
  *
  * Only for the sanitiser's own output: well-formed, with double-quoted attribute values
  * in which `<` and `>` are encoded, so tags can be matched with a pattern.
@@ -56,7 +59,12 @@ final class Serialization
     public static function likeEditor(string $html): string
     {
         $html = self::structure(self::removeEmptyInline($html));
-        $html = self::removeEmptyInline($html);
+        $html = self::whitespace(self::removeEmptyInline($html));
+
+        // A document with nothing but one empty paragraph is empty, as in getHTML().
+        if ($html === '<p></p>') {
+            return '';
+        }
 
         $parts = preg_split('/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$html];
         foreach ($parts as $i => $part) {
@@ -166,6 +174,12 @@ final class Serialization
 
             if ($tag === 'a') {
                 $token = self::link($token);
+                // No allowed href left (e.g. a javascript: link): not a link, as in the editor.
+                if (! str_contains($token, ' href="')) {
+                    $stack[] = ['tag' => $tag, 'dropped' => true, 'auto' => false];
+
+                    continue;
+                }
             }
 
             if (in_array($tag, self::INLINE, true)) {
@@ -184,6 +198,61 @@ final class Serialization
         }
 
         return $out;
+    }
+
+    /**
+     * Whitespace in paragraphs and headings as the editor's parser leaves it: runs collapse
+     * to one space; a space at the start of a block, after a line break or after text
+     * that ends in a space is dropped, and so is trailing space at the end of a block.
+     * `&nbsp;` and text in inline code are kept as they are.
+     */
+    private static function whitespace(string $html): string
+    {
+        $tokens = preg_split('/(<[^>]*>)/', $html, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [$html];
+        $inBlock = false;
+        $code = 0;
+        $afterSpace = true;
+        $last = null;
+
+        foreach ($tokens as $n => $token) {
+            if ($n % 2 === 1) {
+                preg_match('#^<(/?)([a-z][a-z0-9-]*)#', $token, $m);
+                [$closing, $tag] = [$m[1] ?? '', $m[2] ?? ''];
+                if (in_array($tag, ['p', 'h1', 'h2', 'h3', 'h4'], true)) {
+                    if ($closing && $last !== null) {
+                        $tokens[$last] = rtrim($tokens[$last], ' ');
+                    }
+                    [$inBlock, $afterSpace, $last, $code] = [! $closing, true, null, 0];
+                } elseif ($tag === 'code') {
+                    $code += $closing ? -1 : 1;
+                } elseif (! $closing && in_array($tag, self::VOID, true)) {
+                    $afterSpace = $tag === 'br';
+                    $last = null;
+                }
+
+                continue;
+            }
+            if (! $inBlock || $token === '') {
+                continue;
+            }
+            if ($code > 0) {
+                $afterSpace = (bool) preg_match('/[ \t\n\r\f]$/', $token);
+                $last = null;
+
+                continue;
+            }
+            $token = preg_replace('/[ \t\n\r\f]+/', ' ', $token);
+            if ($afterSpace) {
+                $token = ltrim($token, ' ');
+            }
+            $tokens[$n] = $token;
+            if ($token !== '') {
+                $afterSpace = str_ends_with($token, ' ');
+                $last = $n;
+            }
+        }
+
+        return implode('', $tokens);
     }
 
     /** `<a>` with the editor's attributes and order: href, target, rel (from target). */

@@ -238,10 +238,11 @@ The output has the editor's structure and is written the way the editor's `getHT
 
 - inline content at the top level and in `li`, `td`, `th` and `blockquote` is wrapped in `<p>`, and whitespace between blocks is removed;
 - a mark inside the same mark (`<strong>` in `<strong>`), bare `<span>`s and empty formatting are removed;
-- links with `target="_blank"` get `rel="noopener noreferrer"`, and other links get no `rel`;
+- links with `target="_blank"` get `rel="noopener noreferrer"`, and other links get no `rel`; an `<a>` whose `href` was removed (such as a `javascript:` link) becomes plain text;
+- whitespace in paragraphs and headings is collapsed and trimmed as in the editor (`&nbsp;` and code are kept), and a document of one empty paragraph is `''`;
 - `'`, `"` and `` ` `` are written as plain characters, with `<br>` and `alt=""`.
 
-Two differences remain. Nested inline styles keep their formatting but can nest in a different order than the editor would write them. Runs of spaces in text outside code are kept; the editor collapses them, which looks the same on screen.
+One difference remains: nested inline styles keep their formatting but can nest in a different order than the editor would write them.
 
 To keep an element out, for example images when the editor runs with `removePlugins: ['image']`, remove it on the server too, so a crafted request can't store what the editor would never produce:
 
