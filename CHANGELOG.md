@@ -4,6 +4,15 @@ All notable changes to `wysio/laravel` are documented here. The format follows [
 
 ## [Unreleased]
 
+## [1.0.0-rc.1] - 2026-12-04
+
+First release candidate for 1.0, for use next to `wysio`, `@wysio/vue` and `@wysio/react` `1.0.0-rc.0`. The API is frozen: [API.md](API.md) lists what 1.x keeps stable. Until 1.0.0 only fixes go in.
+
+### Changed
+
+- Bundled editor build updated to `wysio@1.0.0-rc.0` (no changes since `0.2.0-alpha.7` apart from the version).
+- Install with `composer require wysio/laravel:^1.0@RC`.
+
 ## [0.1.0-alpha.8] - 2026-12-04
 
 For use next to `wysio@0.2.0-alpha.7`, `@wysio/vue@0.1.0-alpha.3` and `@wysio/react@0.1.0-alpha.1`.
@@ -162,7 +171,8 @@ First alpha, for use next to `wysio@0.2.0-alpha.1` and `@wysio/vue@0.1.0-alpha.0
 
 - Placeholder release to claim the package name.
 
-[Unreleased]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.8...HEAD
+[Unreleased]: https://github.com/wysio-editor/laravel/compare/v1.0.0-rc.1...HEAD
+[1.0.0-rc.1]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.8...v1.0.0-rc.1
 [0.1.0-alpha.8]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.7...v0.1.0-alpha.8
 [0.1.0-alpha.7]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.6...v0.1.0-alpha.7
 [0.1.0-alpha.6]: https://github.com/wysio-editor/laravel/compare/v0.1.0-alpha.5...v0.1.0-alpha.6
