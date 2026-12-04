@@ -141,7 +141,6 @@ Status: **met** with 0.1.0-alpha.7 (Indigo, a Laravel + Inertia + Vue app, runs 
 
 See the phase 3 plan in the wysio repo's CLAUDE.md (1.0 release, docs, `getHTML()` ↔ `Wysio::sanitize()` parity as part of the API freeze). Here, in order:
 
-
 - Image upload endpoint (route + controller, configurable disk) for the editor's upload adapter.
 - Livewire binding (`wire:model` support).
 - Filament form field (free basic field; richer field as Pro).
