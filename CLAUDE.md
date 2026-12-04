@@ -26,7 +26,13 @@ Owner: Rens Verhaeven, an experienced Laravel/Vue developer. Website: www.wysio-
   - Tests: same image, `vendor/bin/pest`. If an extension is missing, create a small `docker/Dockerfile` (php:8.3-cli + composer + needed extensions) and a `Makefile` or composer scripts so `make test` / `make composer ARGS="..."` work.
 - GitHub CLI (`gh`) is logged in. Packagist updates automatically on push and tags.
 
-## Phase 2 scope (current)
+## Status
+
+**1.0.0 released on 2026-12-04**, next to `wysio` 1.0.0 on npm. What 1.x keeps stable is in `API.md`; anything listed there only changes in a major version. The parity fixtures (`tests/fixtures/core-sanitize-parity*.json`, generated with the editor's real `getHTML()`) enforce that `Wysio::sanitize()` writes what the editor writes; regenerate them after every editor sync and expect no differences. CI runs PHP 8.2–8.5 × Laravel 12/13: check its result on every PR (local `bin/dev` is PHP 8.3 only).
+
+The phase 2 spec below is kept as reference; the code is the source of truth.
+
+## Phase 2 scope (completed)
 
 Target: `wysio/laravel` v0.1.0-alpha, usable in Rens's own projects next to the `wysio` npm alpha.
 
@@ -137,9 +143,9 @@ Status: **met** with 0.1.0-alpha.7 (Indigo, a Laravel + Inertia + Vue app, runs 
 - A Laravel + Inertia + Vue app uses `@wysio/vue` from npm with only the PHP helpers from this package, and no extra editor JS/CSS is loaded from the package.
 - All tests pass in CI.
 
-## Next (phase 3 and later)
+## Next (1.x)
 
-See the phase 3 plan in the wysio repo's CLAUDE.md (1.0 release, docs, `getHTML()` ↔ `Wysio::sanitize()` parity as part of the API freeze). Here, in order:
+New features are minor releases (see `API.md`), in order:
 
 - Image upload endpoint (route + controller, configurable disk) for the editor's upload adapter.
 - Livewire binding (`wire:model` support).
