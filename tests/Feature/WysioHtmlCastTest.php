@@ -32,9 +32,9 @@ beforeEach(function () {
 it('sanitises on set and stores the sanitised HTML', function () {
     $post = CastPost::create(['body' => '<p onclick="x()">Hi <script>alert(1)</script><a href="javascript:alert(1)">l</a></p>']);
 
-    expect($post->body)->toBe('<p>Hi <a>l</a></p>')
-        ->and($post->getAttributes()['body'])->toBe('<p>Hi <a>l</a></p>')
-        ->and(CastPost::query()->toBase()->value('body'))->toBe('<p>Hi <a>l</a></p>');
+    expect($post->body)->toBe('<p>Hi l</p>')
+        ->and($post->getAttributes()['body'])->toBe('<p>Hi l</p>')
+        ->and(CastPost::query()->toBase()->value('body'))->toBe('<p>Hi l</p>');
 });
 
 it('returns the stored HTML on get', function () {

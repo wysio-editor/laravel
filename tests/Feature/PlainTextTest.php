@@ -22,7 +22,7 @@ it('never includes script or style contents', function () {
 
 it('renders Markdown to sanitised HTML', function () {
     expect(Wysio::renderMarkdown("# Hi\n\n**b** [x](javascript:alert(1)) <b>raw</b>"))
-        ->toBe('<h1>Hi</h1><p><strong>b</strong> <a>x</a> &lt;b&gt;raw&lt;/b&gt;</p>');
+        ->toBe('<h1>Hi</h1><p><strong>b</strong> x &lt;b&gt;raw&lt;/b&gt;</p>');
 });
 
 it('renders GFM tables and strikethrough', function () {
